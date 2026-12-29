@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, CalendarDays, CircleCheckBig, Clock, Megaphone, QrCode } from "lucide-react";
+import { ArrowRight, CalendarDays, CircleCheckBig, Clock, Megaphone, ScanLine } from "lucide-react";
 import { SundayServiceSchedule } from "@/components/church/sunday-service-schedule";
 import { EmptyState } from "@/components/shared/empty-state";
 import { FormAlert } from "@/components/shared/form-alert";
 import { WindowStateBadge } from "@/components/shared/status-badges";
+import { Button } from "@/components/ui/button";
 import { AnnouncementCard } from "@/features/announcements/announcement-card";
 import { getLiveAnnouncements } from "@/features/announcements/queries";
 import { can } from "@/lib/auth/permissions";
@@ -53,26 +54,26 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
       )}
       <section>
         <p className="text-sm text-muted-foreground">{greetingFor(now)},</p>
-        <h1 className="font-heading text-[1.75rem] leading-tight font-semibold text-brand-navy">{user.firstName}</h1>
+        <h1 className="font-heading text-4xl leading-[1.05] font-extrabold break-words text-brand-navy">{user.firstName}</h1>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-8">
           {current ? (
-            <section aria-labelledby="checkin-heading" className="overflow-hidden rounded-2xl bg-brand-navy text-white shadow-sm">
+            <section aria-labelledby="checkin-heading" className="overflow-hidden rounded-xl bg-brand text-white">
               <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Happening now</p>
+                  <p className="text-sm font-semibold text-white/80">Happening now</p>
                   {!currentAttendance && (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium">
                       <span className="size-1.5 rounded-full bg-[#4ade80]" aria-hidden /> Check-in open
                     </span>
                   )}
                 </div>
-                <h2 id="checkin-heading" className="mt-2 font-heading text-2xl font-semibold text-white">
+                <h2 id="checkin-heading" className="mt-3 font-heading text-3xl leading-tight font-extrabold text-white">
                   {current.title}
                 </h2>
-                <p className="mt-1 text-sm text-white/70">
+                <p className="mt-1.5 text-sm text-white/80">
                   {relativeDayLabel(current.startsAt, now)} · {formatTimeRange(current.startsAt, current.endsAt)}
                 </p>
               </div>
@@ -84,20 +85,22 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
                     you!
                   </p>
                 ) : (
-                  <p className="flex items-start gap-3 text-sm text-white/85">
-                    <QrCode className="mt-0.5 size-5 shrink-0" aria-hidden />
-                    <span>
-                      To check in, open your phone camera and scan the <strong className="text-white">service QR code</strong> at the
-                      entrance. It takes just a tap.
-                    </span>
-                  </p>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                    <p className="text-sm text-white/85">Scan the service QR code at the entrance to check in.</p>
+                    <Button asChild size="lg" className="shrink-0 bg-white font-bold text-brand hover:bg-brand-100">
+                      <Link href="/scan">
+                        <ScanLine data-icon="inline-start" aria-hidden />
+                        Scan to check in
+                      </Link>
+                    </Button>
+                  </div>
                 )}
               </div>
             </section>
           ) : (
-            <section className="rounded-2xl border bg-card p-5 shadow-xs sm:p-6">
-              <p className="text-xs font-semibold tracking-[0.14em] text-brand uppercase">Service check-in</p>
-              <p className="mt-2 text-sm text-muted-foreground">
+            <section className="rounded-xl border bg-card p-5 sm:p-6">
+              <h2 className="font-heading text-lg font-bold text-brand-navy">Service check-in</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                 There&apos;s no service open for check-in right now. When you arrive for a service, scan the QR code at the
                 entrance to check in.
               </p>
@@ -108,7 +111,7 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
 
           <section aria-labelledby="ann-heading">
             <div className="mb-4 flex items-end justify-between">
-              <h2 id="ann-heading" className="font-heading text-xl font-semibold text-brand-navy">
+              <h2 id="ann-heading" className="font-heading text-xl font-bold text-brand-navy">
                 Church updates
               </h2>
               <Link href="/announcements" className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline">
@@ -132,7 +135,7 @@ export default async function HomePage({ searchParams }: PageProps<"/home">) {
             <h2 className="text-sm font-semibold text-brand-navy">Next service</h2>
             {nextService ? (
               <div className="mt-3 space-y-2">
-                <p className="font-heading text-lg font-semibold text-brand-navy">{nextService.title}</p>
+                <p className="font-heading text-lg font-bold text-brand-navy">{nextService.title}</p>
                 <p className="text-xs text-muted-foreground">{SERVICE_TYPE_LABELS[nextService.serviceType]}</p>
                 <p className="flex items-center gap-2 text-sm text-brand-navy">
                   <CalendarDays className="size-4 text-brand" aria-hidden />

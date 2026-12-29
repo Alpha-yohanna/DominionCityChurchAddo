@@ -20,11 +20,11 @@ export default function AnnouncementsPage() {
     <div className="space-y-10">
       <PageHeader
         title="Church Announcements & Updates"
-        description="Service times, programmes and news from the Dominion City Ado Road family."
+        description="Service times, programmes and news from the Dominion City Addo Road family."
       />
       <SundayServiceSchedule />
       <section aria-labelledby="latest-heading">
-        <h2 id="latest-heading" className="mb-4 font-heading text-xl font-semibold text-brand-navy">
+        <h2 id="latest-heading" className="mb-4 font-heading text-xl font-bold text-brand-navy">
           Latest announcements
         </h2>
         <Suspense fallback={<FeedSkeleton />}>

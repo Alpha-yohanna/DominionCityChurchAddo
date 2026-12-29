@@ -29,15 +29,18 @@ function ServiceRows({ services, now }: { services: Service[]; now: Date }) {
               <p className="text-[0.68rem] font-semibold tracking-wide text-brand uppercase">
                 {formatDate(s.startsAt).split(",")[0]}
               </p>
-              <p className="tabular font-heading text-xl leading-tight font-semibold text-brand-navy">
+              <p className="tabular font-heading text-xl leading-tight font-bold text-brand-navy">
                 {new Intl.DateTimeFormat("en-NG", { timeZone: "Africa/Lagos", day: "numeric" }).format(new Date(s.startsAt))}
               </p>
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium text-brand-navy">{s.title}</p>
+              <p className="font-semibold text-brand-navy sm:truncate">{s.title}</p>
               <p className="text-xs text-muted-foreground">
                 {formatDate(s.startsAt)} · {formatTimeRange(s.startsAt, s.endsAt)}
               </p>
+              <span className="mt-2 block sm:hidden">
+                <WindowStateBadge state={getCheckInWindowState(s, now)} />
+              </span>
             </div>
             <div className="hidden shrink-0 items-center gap-2 sm:flex">
               <Badge variant="neutral">{SERVICE_TYPE_LABELS[s.serviceType]}</Badge>
@@ -47,7 +50,9 @@ function ServiceRows({ services, now }: { services: Service[]; now: Date }) {
                 </Badge>
               )}
             </div>
-            <WindowStateBadge state={getCheckInWindowState(s, now)} />
+            <span className="hidden sm:block">
+              <WindowStateBadge state={getCheckInWindowState(s, now)} />
+            </span>
             <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           </Link>
         </li>

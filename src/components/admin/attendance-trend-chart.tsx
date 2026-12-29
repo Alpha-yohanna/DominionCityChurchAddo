@@ -5,13 +5,13 @@ import type { TrendPoint } from "@/lib/domain/types";
 
 /**
  * Stacked columns: returning + first-time attendees per service.
- * Palette validated with the dataviz validator on #ffffff:
- *   #2878c8 (returning) / #f47230 (first-time) — CVD ΔE 24.1, normal ΔE 34.0.
+ * Two brand blues that differ mainly in lightness, so the series stay apart
+ * for colour-blind readers and in greyscale print.
  * Orange is <3:1 on white, so relief is provided: total labels on each cap,
  * a legend, per-column tooltips, and a table view.
  */
-const RETURNING = "#2878c8";
-const FIRST_TIME = "#f47230";
+const RETURNING = "#003699";
+const FIRST_TIME = "#5b8def";
 const BAR_MAX = 24;
 
 function niceMax(v: number): number {
@@ -90,8 +90,8 @@ export function AttendanceTrendChart({ points }: { points: TrendPoint[] }) {
           <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full" role="img" aria-label="Attendance per service, split into returning and first-time attendees">
             {ticks.map((t) => (
               <g key={t}>
-                <line x1={pad.left} x2={width - pad.right} y1={y(t)} y2={y(t)} stroke="#e3e8ef" strokeWidth={1} />
-                <text x={pad.left - 8} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill="#5b6b7f">
+                <line x1={pad.left} x2={width - pad.right} y1={y(t)} y2={y(t)} stroke="#dfe5ef" strokeWidth={1} />
+                <text x={pad.left - 8} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill="#53617a">
                   {t.toLocaleString()}
                 </text>
               </g>
@@ -112,10 +112,10 @@ export function AttendanceTrendChart({ points }: { points: TrendPoint[] }) {
                     fill={RETURNING}
                   />
                   {p.firstTimers > 0 && <path d={roundedTopRect(x, yTop, barW, firstH, 4)} fill={FIRST_TIME} />}
-                  <text x={cx} y={yTop - 6} textAnchor="middle" fontSize={11} fontWeight={600} fill="#102a43">
+                  <text x={cx} y={yTop - 6} textAnchor="middle" fontSize={11} fontWeight={600} fill="#06183d">
                     {p.attendees}
                   </text>
-                  <text x={cx} y={height - 8} textAnchor="middle" fontSize={11} fill="#5b6b7f">
+                  <text x={cx} y={height - 8} textAnchor="middle" fontSize={11} fill="#53617a">
                     {p.label}
                   </text>
                   {/* oversized hit target */}

@@ -39,15 +39,15 @@ export function ProfileForm({ defaults }: { defaults: Values }) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField htmlFor="firstName" label="First name" error={errors.firstName?.message}>
-          <Input {...fieldA11y("firstName", errors.firstName?.message)} autoComplete="given-name" {...form.register("firstName")} />
+        <FormField htmlFor="profile-firstName" label="First name" error={errors.firstName?.message}>
+          <Input {...fieldA11y("profile-firstName", errors.firstName?.message)} autoComplete="given-name" {...form.register("firstName")} />
         </FormField>
-        <FormField htmlFor="lastName" label="Last name" error={errors.lastName?.message}>
-          <Input {...fieldA11y("lastName", errors.lastName?.message)} autoComplete="family-name" {...form.register("lastName")} />
+        <FormField htmlFor="profile-lastName" label="Last name" error={errors.lastName?.message}>
+          <Input {...fieldA11y("profile-lastName", errors.lastName?.message)} autoComplete="family-name" {...form.register("lastName")} />
         </FormField>
       </div>
-      <FormField htmlFor="phone" label="Phone number" error={errors.phone?.message}>
-        <Input {...fieldA11y("phone", errors.phone?.message)} type="tel" inputMode="tel" autoComplete="tel" {...form.register("phone")} />
+      <FormField htmlFor="profile-phone" label="Phone number" error={errors.phone?.message}>
+        <Input {...fieldA11y("profile-phone", errors.phone?.message)} type="tel" inputMode="tel" autoComplete="tel" {...form.register("phone")} />
       </FormField>
       <div className="flex justify-end">
         <Button type="submit" disabled={pending || !isDirty}>

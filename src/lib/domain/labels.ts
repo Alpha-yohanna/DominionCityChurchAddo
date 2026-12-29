@@ -13,8 +13,8 @@ import type {
 } from "./types";
 
 export const CHURCH_NAME = "Dominion City";
-export const CHAPTER_NAME = "Ado Road";
-export const CHURCH_FULL_NAME = "Dominion City Ado Road";
+export const CHAPTER_NAME = "Addo Road";
+export const CHURCH_FULL_NAME = "Dominion City Addo Road";
 export const CHURCH_TIMEZONE = "Africa/Lagos";
 
 export const ROLE_LABELS: Record<AdminRole, string> = {

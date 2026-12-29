@@ -59,16 +59,16 @@ export function RegisterForm({ next }: { next?: string }) {
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         {formError && <FormAlert>{formError}</FormAlert>}
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField htmlFor="firstName" label="First name" error={errors.firstName?.message}>
-            <Input {...fieldA11y("firstName", errors.firstName?.message)} autoComplete="given-name" {...form.register("firstName")} />
+          <FormField htmlFor="register-firstName" label="First name" error={errors.firstName?.message}>
+            <Input {...fieldA11y("register-firstName", errors.firstName?.message)} autoComplete="given-name" {...form.register("firstName")} />
           </FormField>
-          <FormField htmlFor="lastName" label="Last name" error={errors.lastName?.message}>
-            <Input {...fieldA11y("lastName", errors.lastName?.message)} autoComplete="family-name" {...form.register("lastName")} />
+          <FormField htmlFor="register-lastName" label="Last name" error={errors.lastName?.message}>
+            <Input {...fieldA11y("register-lastName", errors.lastName?.message)} autoComplete="family-name" {...form.register("lastName")} />
           </FormField>
         </div>
-        <FormField htmlFor="email" label="Email address" error={errors.email?.message} hint="We'll send a 6-digit code to verify it.">
+        <FormField htmlFor="register-email" label="Email address" error={errors.email?.message} hint="We'll send a 6-digit code to verify it.">
           <Input
-            {...fieldA11y("email", errors.email?.message)}
+            {...fieldA11y("register-email", errors.email?.message)}
             type="email"
             inputMode="email"
             autoComplete="email"
@@ -76,9 +76,9 @@ export function RegisterForm({ next }: { next?: string }) {
             {...form.register("email")}
           />
         </FormField>
-        <FormField htmlFor="phone" label="Phone number" error={errors.phone?.message}>
+        <FormField htmlFor="register-phone" label="Phone number" error={errors.phone?.message}>
           <Input
-            {...fieldA11y("phone", errors.phone?.message)}
+            {...fieldA11y("register-phone", errors.phone?.message)}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
@@ -87,16 +87,16 @@ export function RegisterForm({ next }: { next?: string }) {
           />
         </FormField>
         <FormField
-          htmlFor="password"
+          htmlFor="register-password"
           label="Password"
           error={errors.password?.message}
           hint="At least 8 characters, with a letter and a number."
         >
-          <PasswordInput {...fieldA11y("password", errors.password?.message)} autoComplete="new-password" {...form.register("password")} />
+          <PasswordInput {...fieldA11y("register-password", errors.password?.message)} autoComplete="new-password" {...form.register("password")} />
         </FormField>
-        <FormField htmlFor="confirmPassword" label="Confirm password" error={errors.confirmPassword?.message}>
+        <FormField htmlFor="register-confirmPassword" label="Confirm password" error={errors.confirmPassword?.message}>
           <PasswordInput
-            {...fieldA11y("confirmPassword", errors.confirmPassword?.message)}
+            {...fieldA11y("register-confirmPassword", errors.confirmPassword?.message)}
             autoComplete="new-password"
             {...form.register("confirmPassword")}
           />

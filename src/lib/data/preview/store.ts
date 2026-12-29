@@ -147,6 +147,8 @@ export interface PreviewStore {
   roles: PRole[];
   audit: PAudit[];
   rateLimits: Map<string, { count: number; resetAt: number }>;
+  /** Password-recovery links, keyed by sha256(token). */
+  passwordResets: Map<string, { userId: string; expiresAt: number }>;
 }
 
 export const PREVIEW_PASSWORD = "Preview2026";
@@ -214,6 +216,7 @@ function seed(now: Date): PreviewStore {
     roles: [],
     audit: [],
     rateLimits: new Map(),
+    passwordResets: new Map(),
   };
 
   // ----- Staff & demo accounts (sign in with PREVIEW_PASSWORD) -----
@@ -454,7 +457,7 @@ function seed(now: Date): PreviewStore {
     });
   };
   ann(
-    "Welcome to the Ado Road member app",
+    "Welcome to the Addo Road member app",
     "You can now check in to services by scanning the QR code at the entrance, see what's happening this week, and keep your details up to date in one place.",
     -6, null, "published",
   );

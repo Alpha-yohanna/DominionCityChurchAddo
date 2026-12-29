@@ -1,7 +1,9 @@
 "use server";
 
+import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { failure, invalid, type ActionResult } from "@/lib/actions";
+import { appOrigin } from "@/lib/app-origin";
 import { getSessionUser, toActor } from "@/lib/auth/session";
 import { isPreviewMode } from "@/lib/config";
 import { getAuthService, getRepository } from "@/lib/data";
@@ -9,13 +11,15 @@ import { hashQrToken, isWellFormedQrToken } from "@/lib/qr/token";
 import { safeNextPath, withNext } from "@/lib/safe-redirect";
 import {
   emailSchema,
+  newPasswordSchema,
   otpSchema,
   profileCompletionSchema,
   profileUpdateSchema,
+  recoveryCredentialSchema,
   registerSchema,
   signInSchema,
 } from "@/lib/validation/auth";
-import { PREVIEW_OTP_COOKIE } from "./constants";
+import { PREVIEW_OTP_COOKIE, RECOVERY_COOKIE } from "./constants";
 
 type Redirect = { redirectTo: string };
 
@@ -101,6 +105,82 @@ export async function signInAction(raw: unknown, next?: string): Promise<ActionR
     }
     if (!res.user.profileComplete) return { ok: true, data: { redirectTo: withNext("/onboarding", next) } };
     return { ok: true, data: { redirectTo: safeNextPath(next) } };
+  } catch (err) {
+    return failure(err);
+  }
+}
+
+export async function requestPasswordResetAction(raw: unknown): Promise<ActionResult<{ previewLink?: string }>> {
+  const parsed = emailSchema.safeParse(raw);
+  if (!parsed.success) return { ok: false, error: "Enter a valid email address.", fieldErrors: { email: parsed.error.issues[0].message } };
+  try {
+    const res = await getAuthService().requestPasswordReset(parsed.data, `${await appOrigin()}/reset-password`);
+    if (!res.ok) {
+      return {
+        ok: false,
+        error:
+          res.error === "rate_limited"
+            ? "Too many emails have been requested. Please wait a few minutes and try again."
+            : "We couldn't send the email right now. Please try again shortly.",
+      };
+    }
+    return { ok: true, data: { previewLink: isPreviewMode() ? res.previewLink : undefined } };
+  } catch (err) {
+    return failure(err);
+  }
+}
+
+export type ResetPasswordResult = ActionResult<Redirect> & { linkExpired?: boolean };
+
+/**
+ * The link is only used up when the form is submitted, so email scanners that
+ * open links in advance can't spend it. Supabase accepts it once: the cookie
+ * remembers that this browser has already used it, so a rejected password
+ * (e.g. same as the old one) can be corrected without asking for a new email.
+ */
+export async function resetPasswordAction(raw: unknown, credentialRaw: unknown): Promise<ResetPasswordResult> {
+  const parsed = newPasswordSchema.safeParse(raw);
+  if (!parsed.success) return invalid(parsed.error);
+  const credential = recoveryCredentialSchema.safeParse(credentialRaw);
+  const expired = { ok: false, linkExpired: true, error: "This password link has expired or has already been used." } as const;
+  if (!credential.success) return expired;
+  try {
+    const auth = getAuthService();
+    const jar = await cookies();
+    const fingerprint = createHash("sha256").update(JSON.stringify(credential.data)).digest("hex");
+    if (jar.get(RECOVERY_COOKIE)?.value !== fingerprint) {
+      const started = await auth.startPasswordRecovery(credential.data);
+      if (!started.ok) {
+        if (started.error === "invalid_or_expired") return expired;
+        return {
+          ok: false,
+          error:
+            started.error === "rate_limited"
+              ? "Too many attempts. Please wait a few minutes and try again."
+              : "We couldn't check your link right now. Please try again shortly.",
+        };
+      }
+      jar.set(RECOVERY_COOKIE, fingerprint, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/reset-password",
+        maxAge: 600,
+      });
+    }
+    const res = await auth.updatePassword(parsed.data.password);
+    if (!res.ok) {
+      if (res.error === "no_session") return expired;
+      const messages = {
+        same_password: "Your new password must be different from your current one.",
+        weak_password: "That password is too easy to guess. Please choose a stronger one.",
+        rate_limited: "Too many attempts. Please wait a few minutes and try again.",
+        unavailable: "We couldn't save your new password right now. Please try again shortly.",
+      } as const;
+      return { ok: false, error: messages[res.error] };
+    }
+    jar.delete({ name: RECOVERY_COOKIE, path: "/reset-password" });
+    return { ok: true, data: { redirectTo: "/sign-in?reset=1" } };
   } catch (err) {
     return failure(err);
   }

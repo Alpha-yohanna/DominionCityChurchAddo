@@ -17,15 +17,20 @@ export const metadata: Metadata = { title: "Service check-in" };
 
 function InvalidQr({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-2xl border bg-card p-6 shadow-sm">
+    <div className="rounded-xl border bg-card p-6 shadow-xs">
       <CheckInNotice
         icon={ShieldAlert}
         tone="danger"
         title={title}
         action={
-          <Button asChild variant="outline" className="w-full">
-            <Link href="/home">Go to my home page</Link>
-          </Button>
+          <div className="space-y-2.5">
+            <Button asChild size="lg" className="w-full">
+              <Link href="/scan">Scan again</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="w-full">
+              <Link href="/home">Go to my home page</Link>
+            </Button>
+          </div>
         }
       >
         {body}

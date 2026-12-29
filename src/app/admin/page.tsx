@@ -36,7 +36,7 @@ function Metric({ label, value, hint }: { label: string; value: string | number;
   return (
     <div className="bg-card p-4 last:col-span-2 lg:last:col-span-1">
       <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
-      <dd className="tabular mt-1 font-heading text-2xl font-semibold text-brand-navy">{value}</dd>
+      <dd className="tabular mt-1 font-heading text-2xl font-bold text-brand-navy">{value}</dd>
       <dd className="mt-1 text-xs text-muted-foreground">{hint}</dd>
     </div>
   );
@@ -95,7 +95,7 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
     <div className="space-y-6">
       <PageHeader
         title="Overview"
-        description="Membership, attendance and follow-up at Dominion City Ado Road."
+        description="Membership, attendance and follow-up at Dominion City Addo Road."
         actions={
           canManageServices && (
             <Button asChild>
@@ -117,7 +117,7 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
             label="New members"
             value={totals.newMembers}
             icon={UserPlus}
-            tone="success"
+            tone="brand"
             hint={`Joined in the last ${NEW_MEMBER_DAYS} days`}
             href="/admin/members?category=new"
           />

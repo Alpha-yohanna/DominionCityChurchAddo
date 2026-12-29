@@ -26,7 +26,7 @@ export function ChurchLocation() {
             Find us
           </h2>
           <address className="mt-1.5 text-sm leading-relaxed text-muted-foreground not-italic">
-            <strong className="block font-heading text-xl font-semibold text-brand-navy">{CHURCH_ADDRESS.venue}</strong>
+            <strong className="block font-heading text-xl font-bold text-brand-navy">{CHURCH_ADDRESS.venue}</strong>
             <AddressLines />
           </address>
         </div>

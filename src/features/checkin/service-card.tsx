@@ -15,10 +15,10 @@ export function ServiceCard({
   children?: ReactNode;
 }) {
   return (
-    <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+    <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
       <div className="bg-brand-navy px-5 py-5 text-white sm:px-6">
-        <p className="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">{CHURCH_FULL_NAME}</p>
-        <h1 className="mt-2 font-heading text-2xl leading-tight font-semibold text-white">{service.title}</h1>
+        <p className="text-sm font-semibold text-brand-200">{CHURCH_FULL_NAME}</p>
+        <h1 className="mt-2 font-heading text-3xl leading-tight font-extrabold text-white">{service.title}</h1>
         <p className="mt-1 text-sm text-white/70">{SERVICE_TYPE_LABELS[service.serviceType]}</p>
       </div>
       <div className="space-y-3 px-5 py-5 sm:px-6">

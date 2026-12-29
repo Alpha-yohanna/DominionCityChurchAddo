@@ -29,8 +29,8 @@ export default async function AnnouncementPage({ params }: PageProps<"/announcem
         )}
         <div className="p-5 sm:p-7">
           <p className="text-xs text-muted-foreground">{formatLongDate(announcement.publishAt ?? announcement.createdAt)}</p>
-          <h1 className="mt-1.5 font-heading text-2xl leading-tight font-semibold text-brand-navy">{announcement.title}</h1>
-          <div className="mt-4 text-[0.95rem] leading-relaxed whitespace-pre-line text-[#344054]">{announcement.description}</div>
+          <h1 className="mt-1.5 font-heading text-2xl leading-tight font-bold text-brand-navy">{announcement.title}</h1>
+          <div className="mt-4 text-[0.95rem] leading-relaxed whitespace-pre-line text-[#33415c]">{announcement.description}</div>
         </div>
       </div>
     </article>

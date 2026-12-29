@@ -21,11 +21,11 @@ export function DateRangeFilter() {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
       {(["from", "to"] as const).map((key) => {
         const value = searchParams.get(key) ?? "";
         return (
-          <label key={key} className="flex items-center gap-2 text-sm text-muted-foreground">
+          <label key={key} className="flex min-w-0 flex-col gap-1 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-2">
             {key === "from" ? "From" : "To"}
             <Input
               // Remount when the address changes, e.g. after "Clear filters".
@@ -36,7 +36,7 @@ export function DateRangeFilter() {
                 // Typing a year passes through values such as 0002; wait for a real one.
                 if (e.target.value === "" || e.target.value >= "2000-01-01") set(key, e.target.value);
               }}
-              className="w-40"
+              className="w-full sm:w-40"
               aria-label={key === "from" ? "Services from date" : "Services to date"}
             />
           </label>
