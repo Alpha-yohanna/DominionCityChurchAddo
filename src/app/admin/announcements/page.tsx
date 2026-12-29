@@ -32,7 +32,7 @@ export default async function AnnouncementsAdminPage({ searchParams }: PageProps
     <div className="space-y-6">
       <PageHeader
         title="Announcements & flyers"
-        description="Shown inside the app only, between their publish and expiry dates. Nothing is sent by email, SMS or WhatsApp."
+        description="Shown on the public homepage and in the app between their publish and expiry dates, newest first. Nothing is sent by email, SMS or WhatsApp."
         actions={
           <Button asChild>
             <Link href="/admin/announcements/new">
@@ -94,8 +94,8 @@ export default async function AnnouncementsAdminPage({ searchParams }: PageProps
                         title: "Publish this announcement?",
                         description:
                           a.publishAt && Date.parse(a.publishAt) > now.getTime()
-                            ? `Members will see it in the app from ${formatDateTime(a.publishAt)}.`
-                            : "Members will see it in the app straight away.",
+                            ? `It will appear on the public homepage and in the app from ${formatDateTime(a.publishAt)}.`
+                            : "It will appear on the public homepage and in the app straight away.",
                         confirmLabel: "Publish",
                       }}
                     >

@@ -31,7 +31,7 @@ export const SUNDAY_SERVICES: readonly SundayService[] = [
   {
     id: "second",
     label: "Second Service",
-    name: null,
+    name: "Prophetic Service",
     day: "Every Sunday",
     startTime: "9:30 AM",
     endTime: "12:00 PM",
