@@ -32,7 +32,7 @@ export default async function RolesPage() {
         <span className="inline-flex size-11 items-center justify-center rounded-full bg-brand-50 text-brand">
           <ShieldCheck className="size-5" aria-hidden />
         </span>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-44 flex-1">
           <p className="text-xs text-muted-foreground">Signed in as</p>
           <p className="font-semibold text-brand-navy">
             {user.firstName} {user.lastName}
@@ -56,7 +56,7 @@ export default async function RolesPage() {
           ) : (
             <ul className="divide-y">
               {assignments.map((a) => (
-                <li key={a.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                <li key={a.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <div className="min-w-0">
                     <p className="flex flex-wrap items-center gap-2 font-medium text-brand-navy">
                       {a.userName}

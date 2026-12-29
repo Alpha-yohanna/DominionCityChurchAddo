@@ -48,6 +48,11 @@ async function SignInSection({ searchParams }: SectionProps) {
           Sign in to check in to this service. You&apos;ll come straight back to it.
         </FormAlert>
       )}
+      {sp.reset === "1" && (
+        <FormAlert tone="success" className="mb-5">
+          Your password has been changed. Sign in with your new password.
+        </FormAlert>
+      )}
       <SignInForm next={next} previewAccounts={isPreviewMode() ? PREVIEW_ACCOUNTS : undefined} />
     </>
   );

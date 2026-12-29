@@ -17,10 +17,10 @@ export function CheckInSuccess({
 }) {
   return (
     <div className="text-center" role="status">
-      <span className="mx-auto mb-4 inline-flex size-14 items-center justify-center rounded-full bg-success-soft text-success">
-        <CircleCheckBig className="size-7" aria-hidden />
+      <span className="mx-auto mb-4 inline-flex size-16 items-center justify-center rounded-full bg-success-soft text-success">
+        <CircleCheckBig className="size-8" aria-hidden />
       </span>
-      <h2 className="font-heading text-xl font-semibold text-brand-navy">
+      <h2 className="font-heading text-2xl font-extrabold text-brand-navy">
         {firstVisit ? `Welcome to the family${firstName ? `, ${firstName}` : ""}!` : alreadyCheckedIn ? "You're already checked in" : "You're checked in"}
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
@@ -29,7 +29,7 @@ export function CheckInSuccess({
       </p>
       <p className="mt-3 text-sm text-brand-navy">
         {firstVisit
-          ? "We're so glad you joined us today. Someone from our welcome team will reach out at the time you chose."
+          ? "We're so glad you joined us today. Someone from our welcome team will be in touch."
           : "Thank you for worshipping with us today. God bless you!"}
       </p>
       <p className="sr-only">Checked in {formatDateTime(checkedInAt)}</p>
@@ -63,7 +63,7 @@ export function CheckInNotice({
       <span className={`mx-auto mb-4 inline-flex size-12 items-center justify-center rounded-full ${toneCls}`}>
         <Icon className="size-6" aria-hidden />
       </span>
-      <h2 className="font-heading text-lg font-semibold text-brand-navy">{title}</h2>
+      <h2 className="font-heading text-lg font-bold text-brand-navy">{title}</h2>
       {children && <div className="mt-2 text-sm text-muted-foreground">{children}</div>}
       {action && <div className="mt-5">{action}</div>}
     </div>

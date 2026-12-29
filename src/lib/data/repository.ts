@@ -74,6 +74,19 @@ export type VerifyOtpResult =
   | { ok: true; user: SessionUser }
   | { ok: false; error: "invalid_or_expired" | "rate_limited" | "unavailable" };
 
+export type PasswordResetRequestResult =
+  | { ok: true; previewLink?: string }
+  | { ok: false; error: "rate_limited" | "unavailable" };
+
+/** What a recovery link carries: a token hash (our email template) or a PKCE code (Supabase's default template). */
+export type RecoveryCredential = { tokenHash: string } | { code: string };
+
+export type StartRecoveryResult = { ok: true } | { ok: false; error: "invalid_or_expired" | "rate_limited" | "unavailable" };
+
+export type UpdatePasswordResult =
+  | { ok: true }
+  | { ok: false; error: "no_session" | "same_password" | "weak_password" | "rate_limited" | "unavailable" };
+
 export interface AuthService {
   getSessionUser(): Promise<SessionUser | null>;
   signUp(input: {
@@ -87,6 +100,12 @@ export interface AuthService {
   resendEmailOtp(email: string): Promise<{ ok: boolean; previewCode?: string }>;
   signIn(email: string, password: string): Promise<SignInResult>;
   signOut(): Promise<void>;
+  /** Emails a recovery link. Never reveals whether the address is registered. */
+  requestPasswordReset(email: string, redirectTo: string): Promise<PasswordResetRequestResult>;
+  /** Exchanges a one-time recovery link for a session. The link can't be used again. */
+  startPasswordRecovery(credential: RecoveryCredential): Promise<StartRecoveryResult>;
+  /** Sets the signed-in user's password, then ends every session on every device. */
+  updatePassword(password: string): Promise<UpdatePasswordResult>;
 }
 
 // ---------- Inputs ----------

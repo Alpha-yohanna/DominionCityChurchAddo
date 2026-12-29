@@ -56,6 +56,22 @@ export const signInSchema = z.object({
 });
 export type SignInInput = z.input<typeof signInSchema>;
 
+export const newPasswordSchema = z
+  .object({
+    password: passwordSchema,
+    confirmPassword: z.string().min(1, "Confirm your password"),
+  })
+  .refine((v) => v.password === v.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "Passwords do not match",
+  });
+
+/** The one-time value from a recovery link. Both formats are opaque, URL-safe strings. */
+export const recoveryCredentialSchema = z.union([
+  z.object({ tokenHash: z.string().regex(/^[A-Za-z0-9_-]{16,256}$/) }),
+  z.object({ code: z.string().regex(/^[A-Za-z0-9_-]{16,256}$/) }),
+]);
+
 export const otpSchema = z.object({
   email: emailSchema,
   token: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code"),

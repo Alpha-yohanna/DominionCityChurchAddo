@@ -7,7 +7,7 @@ export function AuthFormSkeleton({ fields }: { fields: number }) {
       {Array.from({ length: fields }, (_, i) => (
         <div key={i} className="grid gap-1.5">
           <Skeleton className="h-3.5 w-24" />
-          <Skeleton className="h-11 w-full" />
+          <Skeleton className="h-12 w-full" />
         </div>
       ))}
       <Skeleton className="h-12 w-full" />

@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, createHmac, randomInt, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import type { AuthService, SignInResult, SignUpResult, VerifyOtpResult } from "@/lib/data/repository";
 import type { SessionUser } from "@/lib/domain/types";
@@ -166,5 +166,40 @@ export const previewAuth: AuthService = {
   async signOut() {
     const jar = await cookies();
     jar.delete(PREVIEW_SESSION_COOKIE);
+  },
+
+  async requestPasswordReset(email, redirectTo) {
+    const store = getPreviewStore();
+    if (!hitRateLimit(store, `reset:${email}`, 5, 15 * 60_000)) return { ok: false, error: "rate_limited" };
+    const user = findUserByEmail(store, email);
+    if (!user) return { ok: true };
+    const token = randomBytes(32).toString("base64url");
+    store.passwordResets.set(sha256(token), { userId: user.id, expiresAt: Date.now() + OTP_TTL_MS });
+    return { ok: true, previewLink: `${redirectTo}?token_hash=${token}` };
+  },
+
+  async startPasswordRecovery(credential) {
+    if (!("tokenHash" in credential)) return { ok: false, error: "invalid_or_expired" };
+    const store = getPreviewStore();
+    const key = sha256(credential.tokenHash);
+    const reset = store.passwordResets.get(key);
+    store.passwordResets.delete(key);
+    if (!reset || reset.expiresAt < Date.now()) return { ok: false, error: "invalid_or_expired" };
+    store.users.get(reset.userId)!.emailVerified = true; // they opened a link sent to that address
+    await setSessionCookie(reset.userId);
+    return { ok: true };
+  },
+
+  async updatePassword(password) {
+    const store = getPreviewStore();
+    const jar = await cookies();
+    const userId = decodeSession(jar.get(PREVIEW_SESSION_COOKIE)?.value);
+    const user = userId ? store.users.get(userId) : undefined;
+    if (!user) return { ok: false, error: "no_session" };
+    const hash = hashPassword(password, user.salt);
+    if (hash === user.passwordHash) return { ok: false, error: "same_password" };
+    user.passwordHash = hash;
+    jar.delete(PREVIEW_SESSION_COOKIE);
+    return { ok: true };
   },
 };

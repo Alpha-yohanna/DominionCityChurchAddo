@@ -5,9 +5,9 @@ import { isPreviewMode } from "@/lib/config";
 export function PreviewBanner() {
   if (!isPreviewMode()) return null;
   return (
-    <div className="no-print border-b border-warning/25 bg-warning-soft px-4 py-1.5 text-center text-xs text-[#7a5212]">
+    <div className="no-print bg-brand-navy px-4 py-1.5 text-center text-xs text-white/85">
       <FlaskConical className="mr-1.5 inline size-3.5 align-[-2px]" aria-hidden />
-      <strong className="font-semibold">Preview mode</strong> — sample data only, not connected to a database. Changes reset
+      <strong className="font-semibold text-white">Preview mode</strong> — sample data only, not connected to a database. Changes reset
       when the server restarts.
     </div>
   );

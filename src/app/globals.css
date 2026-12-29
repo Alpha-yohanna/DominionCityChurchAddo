@@ -1,12 +1,13 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 /*
- * Dominion City Ado Road — design tokens.
- * The palette below is the initial design direction from the product brief,
- * NOT a claim of official brand colour codes. Swap values here once approved
- * brand assets are supplied; every component reads from these tokens.
+ * Dominion City Addo Road — design tokens.
+ * --brand is the exact royal blue of the church logo (public/brand/logo.png);
+ * every other blue is a shade of it. The palette is blue and white only: green
+ * and red appear solely as success and error signals. Every component reads
+ * these tokens, so change colours here and nowhere else.
  */
 
 @theme inline {
@@ -34,7 +35,9 @@
   /* Brand scale */
   --color-brand: var(--brand);
   --color-brand-navy: var(--brand-navy);
+  --color-brand-dark: var(--brand-dark);
   --color-brand-sky: var(--brand-sky);
+  --color-brand-200: var(--brand-200);
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
   --color-surface: var(--surface);
@@ -55,37 +58,40 @@
 }
 
 :root {
-  --brand: #174a8b;
-  --brand-navy: #102a43;
-  --brand-sky: #2878c8;
-  --brand-50: #eef4fb;
-  --brand-100: #dbe7f5;
+  --brand: #003699;
+  --brand-dark: #002a78;
+  --brand-navy: #06183d;
+  --brand-sky: #2563d9;
+  --brand-50: #eef3fc;
+  --brand-100: #dbe6fa;
+  --brand-200: #a9c4f5;
 
-  --background: #f5f8fc;
-  --surface: #eef2f7;
-  --foreground: #102a43;
+  --background: #f6f8fc;
+  --surface: #edf1f8;
+  --foreground: #06183d;
   --card: #ffffff;
-  --card-foreground: #102a43;
+  --card-foreground: #06183d;
   --popover: #ffffff;
-  --popover-foreground: #102a43;
-  --primary: #174a8b;
+  --popover-foreground: #06183d;
+  --primary: #003699;
   --primary-foreground: #ffffff;
-  --secondary: #eef4fb;
-  --secondary-foreground: #174a8b;
-  --muted: #eef2f7;
-  --muted-foreground: #5b6b7f;
-  --accent: #eef4fb;
-  --accent-foreground: #102a43;
+  --secondary: #eef3fc;
+  --secondary-foreground: #003699;
+  --muted: #edf1f8;
+  --muted-foreground: #53617a;
+  --accent: #eef3fc;
+  --accent-foreground: #06183d;
   --destructive: #c53030;
   --danger-soft: #fdecec;
   --success: #16803d;
   --success-soft: #e8f5ed;
-  --warning: #b7791f;
-  --warning-soft: #fbf3e4;
-  --border: #e3e8ef;
-  --input: #d5dce6;
-  --ring: #2878c8;
-  --radius: 0.625rem;
+  /* "Needs attention" is a deeper blue, not amber: the brand has no yellow. */
+  --warning: #1d4a9e;
+  --warning-soft: #d9e4f8;
+  --border: #dfe5ef;
+  --input: #c9d3e3;
+  --ring: #2563d9;
+  --radius: 0.5rem;
 }
 
 @layer base {
@@ -97,7 +103,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-[#344054] antialiased;
+    @apply bg-background text-[#33415c] antialiased;
     font-feature-settings: "cv11", "ss01";
   }
   h1,
@@ -111,7 +117,21 @@
   }
 }
 
+/* Large church-name and hero type: heavy, slightly expanded capitals. */
+@utility display-type {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
 @layer utilities {
+  .font-heading {
+    font-stretch: 104%;
+    letter-spacing: -0.015em;
+  }
   /* Respect iOS/Android safe areas for the bottom navigation. */
   .pb-safe {
     padding-bottom: max(env(safe-area-inset-bottom), 0px);

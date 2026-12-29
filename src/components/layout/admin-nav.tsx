@@ -61,7 +61,7 @@ function NavList({ keys, onNavigate }: { keys: AdminNavKey[]; onNavigate?: () =>
       <Link
         href="/home"
         onClick={onNavigate}
-        className="mt-4 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/55 hover:bg-white/[0.06] hover:text-white"
+        className="mt-4 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/70 hover:bg-white/[0.06] hover:text-white"
       >
         <ArrowLeft className="size-4.5" aria-hidden />
         Member app

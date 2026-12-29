@@ -15,7 +15,7 @@ import { SESSION_COOKIE_OPTIONS } from "@/lib/supabase/cookies";
 /** The session cookie, possibly split into numbered chunks; not the "-code-verifier" left by sign-up. */
 const SUPABASE_SESSION_COOKIE = /^sb-.+-auth-token(\.\d+)?$/;
 
-const PROTECTED_PREFIXES = ["/home", "/attendance", "/profile", "/announcements", "/admin", "/onboarding"];
+const PROTECTED_PREFIXES = ["/home", "/scan", "/attendance", "/profile", "/announcements", "/admin", "/onboarding"];
 
 function hasSessionCookie(req: NextRequest): boolean {
   const preview = isPreviewMode();

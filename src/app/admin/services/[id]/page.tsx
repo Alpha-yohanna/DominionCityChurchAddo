@@ -5,6 +5,7 @@ import { ArrowLeft, Ban, CalendarCheck, Lock, Pencil, Printer, QrCode, RefreshCw
 import { Button } from "@/components/ui/button";
 import { ActionButton } from "@/components/shared/action-button";
 import { CopyButton } from "@/components/shared/copy-button";
+import { FormAlert } from "@/components/shared/form-alert";
 import { PageHeader } from "@/components/shared/page-header";
 import { WindowStateBadge } from "@/components/shared/status-badges";
 import { issueQrAction, revokeQrAction, setServiceStatusAction } from "@/features/services/actions";
@@ -16,6 +17,7 @@ import { formatDateTime, formatLongDate, formatTimeRange, toLocalParts } from "@
 import { SERVICE_TYPE_LABELS } from "@/lib/domain/labels";
 import { getCheckInWindowState } from "@/lib/domain/rules";
 import { getCheckInUrl, renderQrSvg } from "@/lib/qr/render";
+import { isLocalOnlyUrl } from "@/lib/qr/scan";
 
 export const metadata: Metadata = { title: "Service" };
 
@@ -126,7 +128,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/admin/se
             </p>
             {attendance ? (
               <>
-                <p className="tabular mt-2 font-heading text-3xl font-semibold text-brand-navy">{attendance.length}</p>
+                <p className="tabular mt-2 font-heading text-4xl font-extrabold text-brand-navy">{attendance.length}</p>
                 <p className="text-xs text-muted-foreground">
                   checked in · {attendance.filter((a) => a.firstVisit).length} first-time
                 </p>
@@ -152,6 +154,12 @@ export default async function ServiceDetailPage({ params }: PageProps<"/admin/se
 
           {svg && url && token ? (
             <div className="mt-5 space-y-4">
+              {isLocalOnlyUrl(url) && (
+                <FormAlert>
+                  <strong>Don&apos;t print this code yet.</strong> It points to this computer, so phones can&apos;t open it. Set{" "}
+                  <code className="font-semibold">NEXT_PUBLIC_APP_URL</code> to the app&apos;s public address first.
+                </FormAlert>
+              )}
               <div
                 className="mx-auto w-full max-w-60 rounded-xl border bg-white p-3 [&>svg]:h-auto [&>svg]:w-full"
                 role="img"

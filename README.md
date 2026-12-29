@@ -1,6 +1,6 @@
-# Dominion City Ado Road — Member App
+# Dominion City Addo Road — Member App
 
-A mobile-first web app for **Dominion City Ado Road**. It covers member registration, QR check-in for each service, first-timer follow-up, and an admin dashboard for attendance, services, announcements and roles.
+A mobile-first web app for **Dominion City Addo Road**. It covers member registration, QR check-in for each service, first-timer follow-up, and an admin dashboard for attendance, services, announcements and roles.
 
 > **Status:** the app has two backends. **Preview mode** uses in-memory sample data and needs no setup. The **Supabase backend** (database, Row Level Security, email codes, flyer storage) is used once the variables below are set and the migrations are applied. See [Supabase setup](#supabase-setup).
 
@@ -85,6 +85,7 @@ Setting only one of the two Supabase variables is an error, so a misconfigured d
    - Email provider on, **Confirm email** on, OTP length **6**, OTP expiry **600** seconds, minimum password length 8.
    - "Confirm signup" email template: use `supabase/templates/confirmation.html`. The default template sends a link, but this app asks for the code (`{{ .Token }}`).
    - **Custom SMTP.** Supabase's built-in email sender is only meant for testing and is tightly limited.
+   - **Password recovery.** Set **Site URL** to the app's public address and add `<that address>/reset-password` to **Redirect URLs**. Use `supabase/templates/recovery.html` for the "Reset password" email template. Supabase's default template also works, but only in the browser that asked for the link, and email scanners that open links can use it up.
    - Review the rate limits. Requests reach Supabase from the Next.js server, so many members can share one IP address.
 4. **Set the variables** in `.env.local` (or your host's settings), including `QR_TOKEN_SECRET`, then restart or rebuild.
 5. **Create the first super admin.** Register and verify in the app, then run this once in the SQL editor. Later roles are assigned at `/admin/roles`.
@@ -98,6 +99,7 @@ Setting only one of the two Supabase variables is an error, so a misconfigured d
 
 **Members**
 - Register, verify email with a 6-digit code, sign in and sign out.
+- Forgot password (`/forgot-password`): Supabase emails a one-time link to `/reset-password`. Saving a new password signs the account out on every device.
 - Two-step profile completion. First-timers also answer: how they heard about the church, whether they'd like a follow-up, and the best time to contact them.
 - Home page shows today's service and check-in status, a "you're checked in" confirmation, and the latest announcements.
 - Announcements page (`/announcements`) shows the permanent Sunday service times, published announcements and the church location.
@@ -105,7 +107,9 @@ Setting only one of the two Supabase variables is an error, so a misconfigured d
 - Attendance history and profile editing.
 
 **QR check-in**
-- Each service has its own QR code. Scanning it opens `/c/<token>`.
+- Each service has its own QR code. Scanning it opens `/c/<token>`, from the in-app scanner (`/scan`) or the phone's own camera app.
+- The scanner needs HTTPS (or localhost) and camera permission. It uses the browser's built-in detector where there is one and jsQR elsewhere, can read a photo of the code instead, and ignores QR codes that aren't check-in links.
+- Set `NEXT_PUBLIC_APP_URL` before printing. The admin pages warn when a code points at `localhost`, which phones can't open.
 - A visitor who isn't signed in sees the service details and can sign in or register. Once onboarding is done they're checked in automatically and returned with a welcome message.
 - Check-in is **idempotent**: one record per person per service. Scanning again shows "already checked in" with the original time.
 - Check-in follows each service's window (opens / closes). An admin can open a service early or close it.
@@ -190,11 +194,10 @@ On Windows, run the tests from a path with an uppercase drive letter (`C:\...`).
 ## Known limitations
 
 - Preview data is in memory: it resets on restart and isn't shared between instances, so it's unsuitable for real use.
-- There's no "forgot password" flow yet.
 - A service can't span midnight (Lagos time).
 - A draft announcement's flyer is in a public bucket under a random name: it isn't listed anywhere, but anyone given the exact URL can open it.
 - The logo is a 148×148 PNG (`public/brand/logo.png`, also `src/app/icon.png` and `apple-icon.png`). A larger or SVG version would look sharper on print posters.
 
 ## Not built yet
 
-- Forgot-password flow, privacy notice page, and member data export/deletion requests.
+- Privacy notice page, and member data export/deletion requests.

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // An older copy of this project kept inside the repository folder.
+    "DominionCityChurchMembershipApp/**",
   ]),
 ]);
 

@@ -10,7 +10,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
       <span className="mb-4 inline-flex size-12 items-center justify-center rounded-full bg-danger-soft text-destructive">
         <TriangleAlert className="size-5" aria-hidden />
       </span>
-      <h1 className="font-heading text-2xl font-semibold text-brand-navy">Something went wrong</h1>
+      <h1 className="font-heading text-2xl font-bold text-brand-navy">Something went wrong</h1>
       <p className="mt-2 max-w-sm text-sm text-muted-foreground">
         This may be a connection problem. Please try again — your information has not been lost.
       </p>

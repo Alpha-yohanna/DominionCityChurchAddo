@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, House, LayoutDashboard, Megaphone, UserRound, type LucideIcon } from "lucide-react";
+import { CalendarCheck, House, LayoutDashboard, Megaphone, ScanLine, UserRound, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 
 interface NavItem {
@@ -16,6 +16,7 @@ interface NavItem {
 const ITEMS: NavItem[] = [
   { href: "/home", label: "Home", icon: House },
   { href: "/announcements", label: "Announcements", shortLabel: "Updates", icon: Megaphone },
+  { href: "/scan", label: "Check in", icon: ScanLine },
   { href: "/attendance", label: "Attendance", icon: CalendarCheck },
   { href: "/profile", label: "Profile", icon: UserRound },
 ];
@@ -47,29 +48,35 @@ export function MemberTopNav({ showAdmin }: { showAdmin: boolean }) {
   );
 }
 
-/** Mobile bottom tab bar. */
+/**
+ * Mobile bottom tab bar, always five tabs so labels fit a small phone. For
+ * admins the last tab is Admin; their profile stays in the account menu.
+ */
 export function MemberBottomNav({ showAdmin }: { showAdmin: boolean }) {
   const pathname = usePathname();
-  const items = showAdmin ? [...ITEMS, { href: "/admin", label: "Admin", icon: LayoutDashboard }] : ITEMS;
+  const items = showAdmin ? [...ITEMS.slice(0, 4), { href: "/admin", label: "Admin", icon: LayoutDashboard }] : ITEMS;
   return (
     <nav
       aria-label="Main"
-      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85 md:hidden"
+      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t bg-card md:hidden"
     >
-      <ul className={cn("mx-auto grid max-w-md", items.length === 5 ? "grid-cols-5" : "grid-cols-4")}>
+      <ul className="mx-auto grid max-w-md grid-cols-5">
         {items.map(({ href, label, shortLabel, icon: Icon }) => {
           const active = isActive(pathname, href);
+          const primary = href === "/scan";
           return (
             <li key={href}>
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-1 py-2.5 text-[0.7rem] font-medium text-muted-foreground",
-                  active && "text-brand",
+                  "flex flex-col items-center gap-1 pt-2 pb-2.5 text-[0.7rem] font-semibold text-muted-foreground",
+                  (active || primary) && "text-brand",
                 )}
               >
-                <Icon className="size-5" aria-hidden strokeWidth={active ? 2.25 : 1.75} />
+                <span className={cn("inline-flex h-7 w-11 items-center justify-center rounded-md", primary && "bg-brand text-white")}>
+                  <Icon className="size-5" aria-hidden strokeWidth={active || primary ? 2.25 : 1.75} />
+                </span>
                 {shortLabel ?? label}
               </Link>
             </li>

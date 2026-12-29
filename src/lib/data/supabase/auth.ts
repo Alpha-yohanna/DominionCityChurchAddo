@@ -109,4 +109,50 @@ export const supabaseAuth: AuthService = {
     const { error } = await supabase.auth.signOut({ scope: "local" });
     if (error) logUnexpected("sign-out", error);
   },
+
+  async requestPasswordReset(email, redirectTo) {
+    const supabase = await createSupabaseServerClient();
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+    if (!error) return { ok: true };
+    if (isRateLimited(error)) {
+      // The per-address cooldown only happens for registered addresses, so
+      // reporting it would reveal who has an account. The project-wide limit doesn't.
+      if (/only request this/i.test(error.message)) return { ok: true };
+      logUnexpected("password reset request", error);
+      return { ok: false, error: "rate_limited" };
+    }
+    logUnexpected("password reset request", error);
+    return { ok: false, error: "unavailable" };
+  },
+
+  async startPasswordRecovery(credential) {
+    const supabase = await createSupabaseServerClient();
+    const { error } =
+      "tokenHash" in credential
+        ? await supabase.auth.verifyOtp({ token_hash: credential.tokenHash, type: "recovery" })
+        : await supabase.auth.exchangeCodeForSession(credential.code);
+    if (!error) return { ok: true };
+    if (isRateLimited(error)) return { ok: false, error: "rate_limited" };
+    // Includes a code opened in a different browser, which has no matching verifier.
+    if (error.status && error.status < 500) return { ok: false, error: "invalid_or_expired" };
+    logUnexpected("password recovery", error);
+    return { ok: false, error: "unavailable" };
+  },
+
+  async updatePassword(password) {
+    const supabase = await createSupabaseServerClient();
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) {
+      if (error.code === "same_password") return { ok: false, error: "same_password" };
+      if (error.code === "weak_password") return { ok: false, error: "weak_password" };
+      if (isRateLimited(error)) return { ok: false, error: "rate_limited" };
+      if (error.name === "AuthSessionMissingError" || error.status === 401 || error.status === 403) return { ok: false, error: "no_session" };
+      logUnexpected("password update", error);
+      return { ok: false, error: "unavailable" };
+    }
+    // Anyone who knew the old password is signed out too.
+    const { error: signOutError } = await supabase.auth.signOut({ scope: "global" });
+    if (signOutError) logUnexpected("sign-out after password reset", signOutError);
+    return { ok: true };
+  },
 };

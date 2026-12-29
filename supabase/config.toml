@@ -1,6 +1,6 @@
 # Used by the Supabase CLI for a local stack (supabase start). Hosted Auth
 # settings are listed in README.md > "Supabase setup" and set in the dashboard.
-project_id = "dominion-city-ado-road"
+project_id = "dominion-city-addo-road"
 
 [api]
 schemas = ["public"]
@@ -11,6 +11,7 @@ major_version = 17
 
 [auth]
 site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/reset-password"]
 minimum_password_length = 8
 password_requirements = "letters_digits"
 
@@ -21,5 +22,9 @@ otp_length = 6
 otp_expiry = 600
 
 [auth.email.template.confirmation]
-subject = "Your Dominion City Ado Road verification code"
+subject = "Your Dominion City Addo Road verification code"
 content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your Dominion City Addo Road password"
+content_path = "./supabase/templates/recovery.html"

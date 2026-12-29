@@ -17,7 +17,7 @@ function FullSchedule() {
     <section aria-labelledby="sunday-services-heading">
       <h2
         id="sunday-services-heading"
-        className="font-heading text-xl font-semibold tracking-wide text-brand-navy uppercase sm:text-2xl"
+        className="font-heading text-xl font-bold tracking-wide text-brand-navy uppercase sm:text-2xl"
       >
         Our Sunday Services
       </h2>
@@ -64,7 +64,7 @@ function ServiceTimeCard({ service }: { service: SundayService }) {
         {service.name && (
           <span className="mb-1 block text-xs font-semibold tracking-[0.14em] text-white/75 uppercase">{service.label}</span>
         )}
-        <span className={cn("block font-heading text-xl font-semibold", dark ? "text-white" : "text-brand-navy")}>
+        <span className={cn("block font-heading text-xl font-bold", dark ? "text-white" : "text-brand-navy")}>
           {service.name ?? service.label}
         </span>
       </h3>

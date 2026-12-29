@@ -1,4 +1,4 @@
--- Dominion City Ado Road member app: core schema.
+-- Dominion City Addo Road member app: core schema.
 -- Mirrors src/lib/domain/types.ts. Plain CREATE statements are deliberate: if an
 -- object with the same name already exists the migration stops instead of
 -- silently adopting or altering it.

@@ -16,7 +16,7 @@ export default function AdminError({ error, retry }: { error: unknown; retry: ()
       <span className="mb-4 inline-flex size-12 items-center justify-center rounded-full bg-danger-soft text-destructive">
         <TriangleAlert className="size-5" aria-hidden />
       </span>
-      <h1 className="font-heading text-xl font-semibold text-brand-navy">This page couldn&apos;t load its data</h1>
+      <h1 className="font-heading text-xl font-bold text-brand-navy">This page couldn&apos;t load its data</h1>
       <p className="mt-2 max-w-md text-sm text-muted-foreground">
         The database didn&apos;t answer as expected. Nothing has been changed. Try again, and if it keeps happening share the
         reference below with whoever looks after the app.

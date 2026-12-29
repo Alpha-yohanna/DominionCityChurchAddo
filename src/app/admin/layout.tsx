@@ -55,7 +55,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         <Link href="/admin" className="mb-8 px-2 pt-2">
           <Logo tone="light" />
         </Link>
-        <p className="mb-2 px-3 text-[0.68rem] font-semibold tracking-[0.14em] text-white/40 uppercase">Administration</p>
+        <p className="mb-2 px-3 text-xs font-semibold text-white/60">Administration</p>
         <Suspense
           fallback={
             <div className="space-y-2 px-3">
@@ -71,7 +71,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b bg-card/95 px-4 backdrop-blur sm:px-6">
           <Link href="/admin" className="lg:hidden">
-            <Logo compact />
+            <Logo />
           </Link>
           <div className="hidden items-center gap-2 text-sm text-muted-foreground lg:flex">
             Administration
