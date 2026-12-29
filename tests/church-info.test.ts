@@ -5,7 +5,7 @@ describe("permanent church information", () => {
   it("lists the two Sunday services with the official times", () => {
     expect(SUNDAY_SERVICES.map((s) => [s.label, s.name, s.day, s.startTime, s.endTime])).toEqual([
       ["First Service", "Business & Career Service", "Every Sunday", "8:30 AM", "9:30 AM"],
-      ["Second Service", null, "Every Sunday", "9:30 AM", "12:00 PM"],
+      ["Second Service", "Prophetic Service", "Every Sunday", "9:30 AM", "12:00 PM"],
     ]);
   });
 

@@ -62,7 +62,9 @@ function ServiceTimeCard({ service }: { service: SundayService }) {
       </div>
       <h3 className="mt-5">
         {service.name && (
-          <span className="mb-1 block text-xs font-semibold tracking-[0.14em] text-white/75 uppercase">{service.label}</span>
+          <span className={cn("mb-1 block text-xs font-semibold tracking-[0.14em] uppercase", dark ? "text-white/75" : "text-muted-foreground")}>
+            {service.label}
+          </span>
         )}
         <span className={cn("block font-heading text-xl font-bold", dark ? "text-white" : "text-brand-navy")}>
           {service.name ?? service.label}
