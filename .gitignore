@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# older copy of this app, kept locally with its own Git repository
+/DominionCityChurchMembershipApp/
