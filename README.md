@@ -118,6 +118,9 @@ Setting only one of the two Supabase variables is an error, so a misconfigured d
 - YouTube, TikTok, Instagram, Facebook and direct .mp4/.webm videos play inside the site, in each platform's official player. Featured videos, categories, search and platform filter.
 - Links are recognised by `src/lib/media/providers.ts`, the only place that builds player addresses. Pasted HTML is never used. A new platform also needs adding to the `frame-src` rule in `next.config.ts` and the `source_url` check in the database.
 - Some videos can't play here because the platform or owner forbids it: YouTube videos with embedding switched off, and Instagram or Facebook videos with licensed music.
+- Facebook photos and posts show in Facebook's official post player. Before publishing, the form warns when YouTube, Instagram or Facebook won't let something show here; visitors get a church message in its place.
+- `/watch/live` plays `LIVE_STREAM_URL` from `src/lib/church-info.ts` and needs no database record. Update that link when the stream changes. The video needs **Allow embedding** ticked in YouTube Studio.
+- TikTok limits its player per domain, and `localhost` is usually over the limit ("TikTok can't send this video right now"). Test TikTok on the published address.
 - "Continue watching" is stored on the device only, for YouTube, TikTok and file videos. Facebook and Instagram embeds don't report a position.
 
 **First-timers and follow-up**
