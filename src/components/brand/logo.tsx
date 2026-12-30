@@ -28,21 +28,24 @@ export function Logo({
   className,
   tone = "dark",
   compact = false,
+  location,
 }: {
   className?: string;
   tone?: "dark" | "light";
   compact?: boolean;
+  /** Full place name, e.g. "Addo Road, Lagos". Default: "Addo Road". */
+  location?: string;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-3 text-left", className)}>
-      <LogoMark onDark={tone === "light"} />
+      <LogoMark onDark={tone === "light"} className="size-11" />
       {!compact && (
-        <span aria-hidden className="flex flex-col gap-1 font-heading text-[0.9rem] leading-none font-extrabold whitespace-nowrap uppercase">
-          <span className={tone === "light" ? "text-white" : "text-brand-navy"}>Dominion City</span>
-          <span className={tone === "light" ? "text-brand-200" : "text-brand"}>Addo Road</span>
+        <span aria-hidden className="flex flex-col gap-1.5 leading-none whitespace-nowrap uppercase">
+          <span className={cn("font-heading text-[0.95rem] font-extrabold", tone === "light" ? "text-white" : "text-brand-navy")}>Dominion City</span>
+          <span className={cn("font-medium", location ? "text-[0.625rem] font-semibold tracking-[0.13em] sm:text-[0.6875rem]" : "text-[0.6875rem] tracking-[0.22em]", tone === "light" ? "text-white/85" : "text-brand")}>{location ?? "Addo Road"}</span>
         </span>
       )}
-      <span className="sr-only">Dominion City Addo Road</span>
+      <span className="sr-only">Dominion City {location ?? "Addo Road"}</span>
     </span>
   );
 }

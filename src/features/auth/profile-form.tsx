@@ -37,7 +37,7 @@ export function ProfileForm({ defaults }: { defaults: Values }) {
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField htmlFor="profile-firstName" label="First name" error={errors.firstName?.message}>
           <Input {...fieldA11y("profile-firstName", errors.firstName?.message)} autoComplete="given-name" {...form.register("firstName")} />
@@ -50,7 +50,7 @@ export function ProfileForm({ defaults }: { defaults: Values }) {
         <Input {...fieldA11y("profile-phone", errors.phone?.message)} type="tel" inputMode="tel" autoComplete="tel" {...form.register("phone")} />
       </FormField>
       <div className="flex justify-end">
-        <Button type="submit" disabled={pending || !isDirty}>
+        <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={pending || !isDirty}>
           {pending && <Spinner label="Saving" />}
           {pending ? "Saving…" : "Save changes"}
         </Button>

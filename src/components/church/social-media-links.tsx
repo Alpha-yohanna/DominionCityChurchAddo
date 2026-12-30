@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { SOCIAL_LINKS, type SocialPlatform } from "@/lib/church-info";
+import Link from "next/link";
+import { LIVE_PATH, SOCIAL_LINKS, type SocialPlatform } from "@/lib/church-info";
 
 /** Platform logos, drawn here because the icon library no longer includes brands. */
 const LOGOS: Record<SocialPlatform, ReactNode> = {
@@ -30,24 +31,42 @@ const LOGOS: Record<SocialPlatform, ReactNode> = {
   ),
 };
 
-/** The church's social accounts as a row of logos, for dark surfaces. Names are for screen readers and tooltips. */
+export function PlatformLogo({ platform, className }: { platform: SocialPlatform; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      {LOGOS[platform]}
+    </svg>
+  );
+}
+
+const LOGO_LINK =
+  "inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:border-white hover:bg-white hover:text-brand-navy focus-visible:outline-white";
+
+/**
+ * The church's social accounts as a row of logos, for dark surfaces. Names are for screen readers and tooltips.
+ * The YouTube one is a video, so it plays on this site; the others are profile pages, which can only open on their platform.
+ */
 export function SocialMediaLinks() {
   return (
     <ul className="flex flex-wrap gap-3">
       {SOCIAL_LINKS.map(({ platform, name, detail, href }) => (
         <li key={platform}>
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={name}
-            aria-label={`${name}: ${detail} (opens in a new tab)`}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:border-white hover:bg-white hover:text-brand-navy focus-visible:outline-white"
-          >
-            <svg viewBox="0 0 24 24" className="size-[1.15rem]" aria-hidden>
-              {LOGOS[platform]}
-            </svg>
-          </a>
+          {platform === "youtube" ? (
+            <Link href={LIVE_PATH} title={name} aria-label={`${name}: ${detail}`} className={LOGO_LINK}>
+              <PlatformLogo platform={platform} className="size-[1.15rem]" />
+            </Link>
+          ) : (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={name}
+              aria-label={`${name}: ${detail} (opens in a new tab)`}
+              className={LOGO_LINK}
+            >
+              <PlatformLogo platform={platform} className="size-[1.15rem]" />
+            </a>
+          )}
         </li>
       ))}
     </ul>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LayoutDashboard, UserRound } from "lucide-react";
+import { CalendarCheck, LayoutDashboard, UserRound } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,7 +26,7 @@ export function UserMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="inline-flex size-10 items-center justify-center rounded-full bg-brand-50 text-sm font-semibold text-brand ring-1 ring-brand/15 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand ring-1 ring-brand/15 transition-shadow hover:ring-brand/40 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         aria-label="Account menu"
       >
         {initials}
@@ -41,6 +41,12 @@ export function UserMenu({
           <Link href="/profile">
             <UserRound aria-hidden />
             My profile
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/attendance">
+            <CalendarCheck aria-hidden />
+            My attendance
           </Link>
         </DropdownMenuItem>
         {showAdmin && (

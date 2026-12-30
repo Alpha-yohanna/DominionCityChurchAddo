@@ -27,7 +27,7 @@ export function SignOutButton({ className, asMenuItem = false }: { className?: s
       }
       className={cn(
         "inline-flex items-center gap-2 text-sm disabled:opacity-60",
-        asMenuItem && "w-full rounded-md px-2 py-1.5 text-left hover:bg-muted",
+        asMenuItem && "w-full gap-2.5 rounded-md px-2.5 py-2.5 text-left hover:bg-muted",
         className,
       )}
     >

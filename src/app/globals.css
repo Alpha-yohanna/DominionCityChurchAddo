@@ -14,7 +14,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
-  --font-heading: var(--font-display);
+  --font-heading: var(--font-body);
+  --font-serif: var(--font-display);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -50,6 +51,10 @@
   --color-danger: var(--destructive);
   --color-danger-soft: var(--danger-soft);
 
+  /* Soft, navy-tinted elevation: resting cards, then anything raised or hovered. */
+  --shadow-card: 0 1px 2px rgb(6 24 61 / 0.04), 0 6px 20px -8px rgb(6 24 61 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(6 24 61 / 0.05), 0 18px 40px -16px rgb(6 24 61 / 0.22);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -66,7 +71,7 @@
   --brand-100: #dbe6fa;
   --brand-200: #a9c4f5;
 
-  --background: #f6f8fc;
+  --background: #f7f9fd;
   --surface: #edf1f8;
   --foreground: #06183d;
   --card: #ffffff;
@@ -88,10 +93,10 @@
   /* "Needs attention" is a deeper blue, not amber: the brand has no yellow. */
   --warning: #1d4a9e;
   --warning-soft: #d9e4f8;
-  --border: #dfe5ef;
+  --border: #e3e8f1;
   --input: #c9d3e3;
   --ring: #2563d9;
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -104,7 +109,6 @@
   }
   body {
     @apply bg-background text-[#33415c] antialiased;
-    font-feature-settings: "cv11", "ss01";
   }
   h1,
   h2,
@@ -112,25 +116,131 @@
   h4 {
     @apply text-foreground;
   }
+  p {
+    text-wrap: pretty;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
   }
 }
 
-/* Large church-name and hero type: heavy, slightly expanded capitals. */
+/* The serif voice of the app: page titles and welcomes only. Everything else is the sans. */
 @utility display-type {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 112%;
-  letter-spacing: -0.025em;
-  line-height: 0.92;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-optical-sizing: auto;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* The standard card. */
+@utility surface {
+  border-width: 1px;
+  border-radius: var(--radius-2xl);
+  background-color: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+/* A card that is a link: rises slightly under the pointer. */
+@utility surface-link {
+  transition:
+    transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-200);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+}
+
+/* Entrance on load. Stagger siblings with style={{ "--i": n }}. */
+@utility rise {
+  animation: rise 550ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Entrance on scroll, in CSS alone. Browsers without support simply show the content. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+/*
+ * The moving church information bar: two identical lists side by side, moved by
+ * exactly one list, so the loop has no visible join.
+ */
+@utility ticker-track {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  animation: ticker var(--ticker-duration, 35s) linear infinite;
+  &:hover,
+  &[data-paused] {
+    animation-play-state: paused;
+  }
+  /* Keyboard users get a still strip, starting from the first message. */
+  &:has(a:focus-visible) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    width: auto;
+    min-width: 0;
+    animation: none;
+  }
+}
+
+@utility ticker-list {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: space-around;
+  @media (prefers-reduced-motion: reduce) {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+  }
+}
+
+@utility shimmer {
+  background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.65) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
 }
 
 @layer utilities {
   .font-heading {
-    font-stretch: 104%;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.018em;
   }
   /* Respect iOS/Android safe areas for the bottom navigation. */
   .pb-safe {
@@ -155,6 +265,8 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

@@ -76,6 +76,9 @@ export type FollowUpOutcome = (typeof FOLLOW_UP_OUTCOMES)[number];
 export const ANNOUNCEMENT_STATUSES = ["draft", "published", "archived"] as const;
 export type AnnouncementStatus = (typeof ANNOUNCEMENT_STATUSES)[number];
 
+export const MEDIA_CATEGORIES = ["sermons", "services", "worship", "testimonies", "events", "clips"] as const;
+export type MediaCategory = (typeof MEDIA_CATEGORIES)[number];
+
 /** The signed-in person as the UI needs them — deliberately narrow. */
 export interface SessionUser {
   id: string;
@@ -308,6 +311,24 @@ export interface Announcement {
   publishAt: ISODateString | null;
   expiresAt: ISODateString | null;
   status: AnnouncementStatus;
+  createdAt: ISODateString;
+  updatedAt: ISODateString;
+}
+
+/** A video in the Media Centre. The player is chosen from `sourceUrl` (src/lib/media/providers.ts). */
+export interface MediaItem {
+  id: string;
+  title: string;
+  description: string;
+  sourceUrl: string;
+  category: MediaCategory;
+  orientation: "landscape" | "portrait";
+  /** Uploaded thumbnail; YouTube videos fall back to their own cover. */
+  imageUrl: string | null;
+  featured: boolean;
+  onHomepage: boolean;
+  published: boolean;
+  publishedAt: ISODateString | null;
   createdAt: ISODateString;
   updatedAt: ISODateString;
 }

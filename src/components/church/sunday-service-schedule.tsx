@@ -17,9 +17,9 @@ function FullSchedule() {
     <section aria-labelledby="sunday-services-heading">
       <h2
         id="sunday-services-heading"
-        className="font-heading text-xl font-bold tracking-wide text-brand-navy uppercase sm:text-2xl"
+        className="font-heading text-xl font-bold text-brand-navy"
       >
-        Our Sunday Services
+        Our Sunday services
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">Two services, every Sunday. You&apos;re welcome at either one, or both.</p>
       <ul className="mt-4 grid gap-4 md:grid-cols-2">
@@ -37,8 +37,8 @@ function ServiceTimeCard({ service }: { service: SundayService }) {
   return (
     <li
       className={cn(
-        "flex flex-col rounded-2xl border p-5 shadow-sm sm:p-6",
-        dark ? "border-brand-navy bg-brand-navy text-white" : "border-brand/25 bg-card",
+        "flex flex-col rounded-2xl border p-6 shadow-card sm:p-7",
+        dark ? "border-brand-navy bg-brand-navy text-white" : "bg-card",
       )}
     >
       <div className="flex items-center justify-between gap-3">
@@ -62,7 +62,7 @@ function ServiceTimeCard({ service }: { service: SundayService }) {
       </div>
       <h3 className="mt-5">
         {service.name && (
-          <span className={cn("mb-1 block text-xs font-semibold tracking-[0.14em] uppercase", dark ? "text-white/75" : "text-muted-foreground")}>
+          <span className={cn("mb-1 block text-sm font-medium", dark ? "text-white/75" : "text-muted-foreground")}>
             {service.label}
           </span>
         )}
@@ -87,12 +87,12 @@ function ServiceTimeCard({ service }: { service: SundayService }) {
 
 function CompactSchedule() {
   return (
-    <section aria-labelledby="sunday-services-heading" className="overflow-hidden rounded-2xl border bg-card shadow-xs">
-      <div className="flex items-center justify-between gap-3 border-b bg-brand-50 px-5 py-3">
-        <h2 id="sunday-services-heading" className="text-xs font-semibold tracking-[0.14em] text-brand uppercase">
-          Our Sunday Services
+    <section aria-labelledby="sunday-services-heading" className="overflow-hidden surface">
+      <div className="flex items-center justify-between gap-3 border-b px-5 py-4">
+        <h2 id="sunday-services-heading" className="font-heading font-bold text-brand-navy">
+          Our Sunday services
         </h2>
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-navy">
+        <span className="inline-flex items-center shrink-0 gap-1.5 text-xs font-medium whitespace-nowrap text-muted-foreground">
           <CalendarDays className="size-3.5 text-brand" aria-hidden />
           Every Sunday
         </span>
@@ -101,7 +101,7 @@ function CompactSchedule() {
         {SUNDAY_SERVICES.map((service) => {
           const Icon = ICONS[service.id];
           return (
-            <li key={service.id} className="flex items-center gap-3.5 px-5 py-4">
+            <li key={service.id} className="flex items-center gap-4 px-5 py-5">
               <span
                 className={cn(
                   "inline-flex size-10 shrink-0 items-center justify-center rounded-lg",

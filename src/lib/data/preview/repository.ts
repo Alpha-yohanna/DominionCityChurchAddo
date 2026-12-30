@@ -9,6 +9,7 @@ import type {
   AttendanceRow,
   DuplicateCandidate,
   FollowUpCase,
+  MediaItem,
   MemberListItem,
   Profile,
   QrTokenInfo,
@@ -19,7 +20,7 @@ import type {
 import { normalisePhone } from "@/lib/phone";
 import { deriveQrToken, hashQrToken } from "@/lib/qr/token";
 import { DataAccessError, NEW_MEMBER_DAYS, type Actor, type AttendanceFilters, type Repository } from "@/lib/data/repository";
-import { buildServiceFromSchedule, getPreviewStore, type PAnnouncement, type PCase, type PPerson, type PreviewStore } from "./store";
+import { buildServiceFromSchedule, getPreviewStore, type PAnnouncement, type PCase, type PMedia, type PPerson, type PreviewStore } from "./store";
 import { hitRateLimit } from "./rate-limit";
 
 /**
@@ -98,6 +99,16 @@ function toAnnouncement(a: PAnnouncement): Announcement {
     createdAt: a.createdAt,
     updatedAt: a.updatedAt,
   };
+}
+
+function toMedia({ imageId, ...m }: PMedia): MediaItem {
+  return { ...m, imageUrl: imageId ? `/media/preview/${imageId}` : null };
+}
+
+function videoIndex(store: PreviewStore, id: string): number {
+  const at = store.videos.findIndex((v) => v.id === id);
+  if (at < 0) throw new DataAccessError("not_found", "Video not found.");
+  return at;
 }
 
 function memberItem(store: PreviewStore, p: PPerson): MemberListItem {
@@ -895,6 +906,74 @@ export const previewRepository: Repository = {
     if (status === "published" && !a.publishAt) a.publishAt = new Date().toISOString();
     a.updatedAt = new Date().toISOString();
     audit(store, actor.id, "announcement.status", "announcement", id, `Status → ${status}`);
+  },
+
+  // ---------------- Media Centre ----------------
+  async listPublishedMedia(limit) {
+    return getPreviewStore().videos.filter((v) => v.published).slice(0, limit).map(toMedia);
+  },
+
+  async listAllMedia(actor) {
+    requireCap(actor, "announcements:manage");
+    return getPreviewStore().videos.map(toMedia);
+  },
+
+  async getMedia(actor, id) {
+    requireCap(actor, "announcements:manage");
+    const v = getPreviewStore().videos.find((x) => x.id === id);
+    return v ? toMedia(v) : null;
+  },
+
+  async saveMedia(actor, id, input, image) {
+    requireCap(actor, "announcements:manage");
+    const store = getPreviewStore();
+    if (store.videos.some((v) => v.sourceUrl === input.sourceUrl && v.id !== id)) {
+      throw new DataAccessError("conflict", "That video is already in the Media Centre.");
+    }
+    const at = new Date().toISOString();
+    let v: PMedia;
+    if (id) v = store.videos[videoIndex(store, id)];
+    else {
+      v = { id: randomUUID(), ...input, imageId: null, publishedAt: null, createdAt: at, updatedAt: at };
+      store.videos.unshift(v);
+    }
+    Object.assign(v, input, { updatedAt: at });
+    if (v.published) v.publishedAt ??= at;
+    if (image !== null) {
+      if (v.imageId) store.media.delete(v.imageId);
+      v.imageId = image === "remove" ? null : randomUUID();
+      if (v.imageId && image !== "remove") store.media.set(v.imageId, image);
+    }
+    audit(store, actor.id, id ? "media.updated" : "media.created", "media", v.id, `${id ? "Updated" : "Added"} video "${v.title}"`);
+    return toMedia(v);
+  },
+
+  async setMediaPublished(actor, id, published) {
+    requireCap(actor, "announcements:manage");
+    const store = getPreviewStore();
+    const v = store.videos[videoIndex(store, id)];
+    v.published = published;
+    v.updatedAt = new Date().toISOString();
+    if (published) v.publishedAt ??= v.updatedAt;
+    audit(store, actor.id, "media.status", "media", id, `${published ? "Published" : "Unpublished"} video "${v.title}"`);
+  },
+
+  async moveMedia(actor, id, direction) {
+    requireCap(actor, "announcements:manage");
+    const store = getPreviewStore();
+    const from = videoIndex(store, id);
+    const to = from + (direction === "up" ? -1 : 1);
+    if (to < 0 || to >= store.videos.length) return;
+    [store.videos[from], store.videos[to]] = [store.videos[to], store.videos[from]];
+    audit(store, actor.id, "media.moved", "media", id, "Changed the video order");
+  },
+
+  async deleteMedia(actor, id) {
+    requireCap(actor, "announcements:manage");
+    const store = getPreviewStore();
+    const [v] = store.videos.splice(videoIndex(store, id), 1);
+    if (v.imageId) store.media.delete(v.imageId);
+    audit(store, actor.id, "media.deleted", "media", id, `Deleted video "${v.title}"`);
   },
 
   // ---------------- Roles ----------------

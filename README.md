@@ -79,7 +79,7 @@ Setting only one of the two Supabase variables is an error, so a misconfigured d
    supabase db push --dry-run   # review first
    supabase db push
    ```
-   Without the CLI, paste each file into the SQL editor in filename order and run it once. If the first four are already in place, run only `20261227090400_admin_update_member.sql`; it adds the function behind **Edit details** on the member page. Everything else works without it.
+   Without the CLI, paste each file into the SQL editor in filename order and run it once. If the first four are already in place, run only `20261227090400_admin_update_member.sql`; it adds the function behind **Edit details** on the member page. Everything else works without it. `20261229120000_media_centre.sql` adds the table behind the Media Centre; until it's applied, `/watch` says videos couldn't be loaded and `/admin/media` says what to run.
 2. **Run the security checks:** paste `supabase/tests/security_checks.sql` into the SQL editor. It ends with "All security checks passed" and rolls back everything it creates.
 3. **Auth settings** (dashboard > Authentication):
    - Email provider on, **Confirm email** on, OTP length **6**, OTP expiry **600** seconds, minimum password length 8.
@@ -114,6 +114,12 @@ Setting only one of the two Supabase variables is an error, so a misconfigured d
 - Check-in is **idempotent**: one record per person per service. Scanning again shows "already checked in" with the original time.
 - Check-in follows each service's window (opens / closes). An admin can open a service early or close it.
 
+**Media Centre** (`/watch`, public)
+- YouTube, TikTok, Instagram, Facebook and direct .mp4/.webm videos play inside the site, in each platform's official player. Featured videos, categories, search and platform filter.
+- Links are recognised by `src/lib/media/providers.ts`, the only place that builds player addresses. Pasted HTML is never used. A new platform also needs adding to the `frame-src` rule in `next.config.ts` and the `source_url` check in the database.
+- Some videos can't play here because the platform or owner forbids it: YouTube videos with embedding switched off, and Instagram or Facebook videos with licensed music.
+- "Continue watching" is stored on the device only, for YouTube, TikTok and file videos. Facebook and Instagram embeds don't report a position.
+
 **First-timers and follow-up**
 - A person's first recorded check-in marks them as a first-time attendee and opens a follow-up case.
 - The overview also lists people who attended the previous service of the same kind but haven't checked in to this one ("previous-service attendees not present").
@@ -125,6 +131,7 @@ Setting only one of the two Supabase variables is an error, so a misconfigured d
 - Services: create and edit, recurring schedules (Sunday and midweek by default), generating upcoming services, open/close/cancel, and a printable QR poster. You can regenerate a QR code, which revokes the old one.
 - Members directory and duplicate-profile merge.
 - Announcements: draft, schedule, publish, expire and pin, with optional images (JPEG, PNG or WebP, checked by magic bytes, max 3 MB).
+- Media Centre (`/admin/media`): add a video by link, feature it, show it on the homepage, reorder, publish and delete. Uses the `announcements:manage` capability and the flyer bucket for thumbnails.
 - Roles: assign and revoke admin roles (super admin only). An admin can't remove their own super-admin role.
 
 ## Architecture
@@ -146,7 +153,7 @@ src/
   proxy.ts             redirects signed-out users away from protected routes
 tests/                 Vitest suites
 supabase/
-  migrations/          schema, security (RLS), functions, storage, admin member editing
+  migrations/          schema, security (RLS), functions, storage, admin member editing, media centre
   templates/           verification email
   tests/               SQL security checks
 ```

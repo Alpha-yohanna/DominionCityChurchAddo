@@ -28,6 +28,7 @@ import type {
   FollowUpContext,
   FollowUpStatus,
   Gender,
+  MediaItem,
   MemberListItem,
   QrTokenInfo,
   ReferralSource,
@@ -155,7 +156,7 @@ const toAnnouncement = (r: AnnouncementRow): Announcement => ({
   id: r.id,
   title: r.title,
   description: r.description,
-  imageUrl: r.image_path ? createSupabasePublicClient().storage.from(FLYER_BUCKET).getPublicUrl(r.image_path).data.publicUrl : null,
+  imageUrl: flyerUrl(r.image_path),
   publishAt: isoOrNull(r.publish_at),
   expiresAt: isoOrNull(r.expires_at),
   status: r.status,
@@ -163,7 +164,44 @@ const toAnnouncement = (r: AnnouncementRow): Announcement => ({
   updatedAt: iso(r.updated_at),
 });
 
-// ---------- Flyers ----------
+interface MediaRow {
+  id: string;
+  title: string;
+  description: string;
+  source_url: string;
+  category: MediaItem["category"];
+  orientation: MediaItem["orientation"];
+  image_path: string | null;
+  featured: boolean;
+  on_homepage: boolean;
+  published: boolean;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+const MEDIA_COLUMNS =
+  "id, title, description, source_url, category, orientation, image_path, featured, on_homepage, published, published_at, created_at, updated_at";
+
+const flyerUrl = (path: string | null) =>
+  path ? createSupabasePublicClient().storage.from(FLYER_BUCKET).getPublicUrl(path).data.publicUrl : null;
+
+const toMedia = (r: MediaRow): MediaItem => ({
+  id: r.id,
+  title: r.title,
+  description: r.description,
+  sourceUrl: r.source_url,
+  category: r.category,
+  orientation: r.orientation,
+  imageUrl: flyerUrl(r.image_path),
+  featured: r.featured,
+  onHomepage: r.on_homepage,
+  published: r.published,
+  publishedAt: isoOrNull(r.published_at),
+  createdAt: iso(r.created_at),
+  updatedAt: iso(r.updated_at),
+});
+
+// ---------- Flyers and thumbnails (same bucket) ----------
 
 async function uploadFlyer(image: UploadedImage): Promise<string> {
   const path = `${randomUUID()}.${FLYER_EXTENSIONS[image.contentType]}`;
@@ -904,6 +942,94 @@ export const supabaseRepository: Repository = {
 
   async setAnnouncementStatus(_actor, id, status) {
     await rpc("set_announcement_status", { p_id: requireId(id, "Announcement"), p_status: status });
+  },
+
+  // ---------------- Media Centre ----------------
+  async listPublishedMedia(limit) {
+    // Called inside "use cache": the signed-out client only ever sees published videos.
+    const rows = unwrap(
+      await createSupabasePublicClient()
+        .from("media_items")
+        .select(MEDIA_COLUMNS)
+        .eq("published", true)
+        .order("position")
+        .order("created_at", { ascending: false })
+        .order("id")
+        .limit(limit)
+        .overrideTypes<MediaRow[], { merge: false }>(),
+    );
+    return rows!.map(toMedia);
+  },
+
+  async listAllMedia(actor) {
+    requireAny(actor, "announcements:manage");
+    const supabase = await createSupabaseServerClient();
+    const rows = unwrap(
+      await supabase
+        .from("media_items")
+        .select(MEDIA_COLUMNS)
+        .order("position")
+        .order("created_at", { ascending: false })
+        .order("id")
+        .overrideTypes<MediaRow[], { merge: false }>(),
+    );
+    return rows!.map(toMedia);
+  },
+
+  async getMedia(actor, id) {
+    requireAny(actor, "announcements:manage");
+    if (!isUuid(id)) return null;
+    const supabase = await createSupabaseServerClient();
+    const row = unwrap(await supabase.from("media_items").select(MEDIA_COLUMNS).eq("id", id).maybeSingle<MediaRow>());
+    return row && toMedia(row);
+  },
+
+  async saveMedia(actor, id, input, image) {
+    requireAny(actor, "announcements:manage");
+    let oldImage: string | null = null;
+    if (id && image !== null) {
+      const supabase = await createSupabaseServerClient();
+      const before = unwrap(
+        await supabase
+          .from("media_items")
+          .select("image_path")
+          .eq("id", requireId(id, "Video"))
+          .maybeSingle<{ image_path: string | null }>(),
+      );
+      oldImage = before?.image_path ?? null;
+    }
+    const saved = await withFlyer(image === "remove" ? null : image, async (path) =>
+      toMedia(
+        await rpc<MediaRow>("save_media_item", {
+          p_id: id && requireId(id, "Video"),
+          p_title: input.title,
+          p_description: input.description,
+          p_source_url: input.sourceUrl,
+          p_category: input.category,
+          p_orientation: input.orientation,
+          p_featured: input.featured,
+          p_on_homepage: input.onHomepage,
+          p_published: input.published,
+          p_change_image: image !== null,
+          p_image_path: path,
+        }),
+      ),
+    );
+    if (oldImage) await removeFlyer(oldImage);
+    return saved;
+  },
+
+  async setMediaPublished(_actor, id, published) {
+    await rpc("set_media_published", { p_id: requireId(id, "Video"), p_published: published });
+  },
+
+  async moveMedia(_actor, id, direction) {
+    await rpc("move_media_item", { p_id: requireId(id, "Video"), p_up: direction === "up" });
+  },
+
+  async deleteMedia(_actor, id) {
+    const image = await rpc<string | null>("delete_media_item", { p_id: requireId(id, "Video") });
+    if (image) await removeFlyer(image);
   },
 
   // ---------------- Roles ----------------

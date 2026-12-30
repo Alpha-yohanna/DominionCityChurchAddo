@@ -101,7 +101,7 @@ export function AnnouncementCarousel({ items }: { items: CarouselAnnouncement[] 
       onBlur={() => setFocused(false)}
     >
       <div className="flex h-10 items-center justify-between gap-4">
-        <h2 id="church-news-heading" className="font-heading text-xl font-bold text-brand-navy">
+        <h2 id="church-news-heading" className="display-type text-[1.75rem] text-brand-navy sm:text-[2rem]">
           Church news
         </h2>
         {many && (
@@ -117,7 +117,7 @@ export function AnnouncementCarousel({ items }: { items: CarouselAnnouncement[] 
       </div>
 
       <div
-        className={cn("mt-4 grid flex-1 overflow-hidden rounded-xl border bg-card", many && "touch-pan-y")}
+        className={cn("mt-5 grid flex-1 overflow-hidden surface", many && "touch-pan-y")}
         aria-live={running ? "off" : "polite"}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -187,7 +187,7 @@ function Slide({ item, eager }: { item: CarouselAnnouncement; eager: boolean }) 
     <article className={cn("grid min-w-0", item.imageUrl ? "grid-rows-[auto_1fr] sm:grid-cols-[2fr_3fr] sm:grid-rows-1" : "bg-brand-50")}>
       {item.imageUrl && (
         // Flyers are usually portrait posters: show the whole flyer, never a crop of its text.
-        <div className="relative h-48 bg-brand-50 sm:h-auto sm:min-h-64">
+        <div className="relative h-48 bg-brand-50 sm:h-auto sm:min-h-80">
           <Image
             src={item.imageUrl}
             alt=""
@@ -199,7 +199,7 @@ function Slide({ item, eager }: { item: CarouselAnnouncement; eager: boolean }) 
           />
         </div>
       )}
-      <div className="flex min-w-0 flex-col items-start justify-center p-5 sm:p-8">
+      <div className="flex min-w-0 flex-col items-start justify-center p-6 sm:p-10">
         <time dateTime={item.date} className="text-sm text-muted-foreground">
           {item.dateLabel}
         </time>

@@ -99,13 +99,13 @@ export function VerifyForm({ email, next, previewCode }: { email: string; next?:
             aria-label="6-digit verification code"
             disabled={pending}
           >
-            <InputOTPGroup className="gap-2">
+            <InputOTPGroup className="gap-1.5 sm:gap-2.5">
               {Array.from({ length: 6 }, (_, i) => (
                 <InputOTPSlot
                   key={i}
                   index={i}
                   aria-invalid={error ? true : undefined}
-                  className="size-12 rounded-lg border bg-card text-lg font-semibold text-brand-navy first:rounded-lg last:rounded-lg"
+                  className="h-14 w-[clamp(2.5rem,13vw,3.25rem)] rounded-lg border bg-card text-xl font-bold text-brand-navy first:rounded-lg last:rounded-lg"
                 />
               ))}
             </InputOTPGroup>

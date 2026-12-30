@@ -20,6 +20,7 @@ import { can } from "@/lib/auth/permissions";
 import { requireCapability, toActor } from "@/lib/auth/session";
 import { getRepository } from "@/lib/data";
 import { formatDate, formatTime } from "@/lib/datetime";
+import type { AttendanceEntry } from "@/lib/domain/types";
 import { formatPhone } from "@/lib/phone";
 
 export const metadata: Metadata = { title: "Attendance" };
@@ -71,7 +72,7 @@ export default async function AttendanceAdminPage({ searchParams }: PageProps<"/
   ).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
         title="Attendance"
         description={
@@ -95,7 +96,7 @@ export default async function AttendanceAdminPage({ searchParams }: PageProps<"/
       />
 
       <section aria-label="Attendance figures" className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <StatCard label="Checked in" value={stats.total} icon={Users} tone="brand" hint={selected ? "At this service" : "In the services shown"} />
+        <StatCard label="Checked in" value={stats.total} icon={Users} featured hint={selected ? "At this service" : "In the services shown"} />
         <StatCard label="By QR code" value={stats.qr} icon={QrCode} hint={percentQr} />
         <StatCard label="Added by an admin" value={stats.manual} icon={UserPen} hint="Recorded manually" />
         {selected ? (
@@ -156,29 +157,46 @@ export default async function AttendanceAdminPage({ searchParams }: PageProps<"/
           }
         />
       ) : (
-        <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
-          <p className="border-b px-4 py-3 text-sm text-muted-foreground">
+        <section className="overflow-hidden surface">
+          <p className="border-b px-5 py-4 text-sm text-muted-foreground">
             <strong className="tabular font-semibold text-brand-navy">{list.total}</strong> {q ? "matching " : ""}
             record{list.total === 1 ? "" : "s"}
           </p>
-          <div className="overflow-x-auto">
+          <ul className="divide-y md:hidden">
+            {list.items.map((r) => (
+              <li key={r.attendanceId} className="flex items-center gap-2 pr-2 pl-5">
+                <Link href={`/admin/members/${r.personId}`} className="min-w-0 flex-1 py-4">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-brand-navy">
+                    {r.name}
+                    {r.firstVisit && <Badge variant="warning">First visit</Badge>}
+                  </span>
+                  {!selected && <span className="mt-0.5 block text-[0.8125rem] text-brand-navy">{r.serviceTitle}</span>}
+                  <span className="tabular mt-0.5 block text-[0.8125rem] text-muted-foreground">
+                    {formatDate(r.checkedInAt)}, {formatTime(r.checkedInAt)} · {r.method === "qr" ? "QR" : "Manual"}
+                  </span>
+                </Link>
+                {canCorrect && <RemoveButton record={r} />}
+              </li>
+            ))}
+          </ul>
+          <div className="hidden md:block">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="pl-4">Name</TableHead>
+                  <TableHead className="pl-5">Name</TableHead>
                   {!selected && <TableHead>Service</TableHead>}
-                  <TableHead className="hidden sm:table-cell">Phone</TableHead>
+                  <TableHead>Phone</TableHead>
                   <TableHead className="hidden lg:table-cell">Email</TableHead>
                   <TableHead>Checked in</TableHead>
-                  <TableHead className="hidden sm:table-cell">Method</TableHead>
+                  <TableHead>Method</TableHead>
                   {canCorrect && <TableHead className="pr-4 text-right">Correct</TableHead>}
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {list.items.map((r) => (
                   <TableRow key={r.attendanceId}>
-                    <TableCell className="pl-4">
-                      <Link href={`/admin/members/${r.personId}`} className="font-medium text-brand-navy hover:text-brand hover:underline">
+                    <TableCell className="pl-5">
+                      <Link href={`/admin/members/${r.personId}`} className="font-semibold text-brand-navy hover:text-brand hover:underline">
                         {r.name}
                       </Link>
                       {r.firstVisit && (
@@ -193,31 +211,18 @@ export default async function AttendanceAdminPage({ searchParams }: PageProps<"/
                         <span className="text-xs text-muted-foreground">{formatDate(r.serviceStartsAt)}</span>
                       </TableCell>
                     )}
-                    <TableCell className="tabular hidden whitespace-nowrap sm:table-cell">{formatPhone(r.phone)}</TableCell>
+                    <TableCell className="tabular whitespace-nowrap">{formatPhone(r.phone)}</TableCell>
                     <TableCell className="hidden max-w-56 truncate lg:table-cell">{r.email ?? "—"}</TableCell>
                     <TableCell className="tabular whitespace-nowrap">
                       {formatTime(r.checkedInAt)}
                       <span className="block text-xs text-muted-foreground">{formatDate(r.checkedInAt)}</span>
                     </TableCell>
-                    <TableCell className="hidden sm:table-cell">
+                    <TableCell>
                       <Badge variant={r.method === "qr" ? "info" : "neutral"}>{r.method === "qr" ? "QR" : "Manual"}</Badge>
                     </TableCell>
                     {canCorrect && (
                       <TableCell className="pr-4 text-right">
-                        <ActionButton
-                          size="icon-sm"
-                          variant="ghost"
-                          aria-label={`Remove ${r.name}'s attendance`}
-                          action={removeAttendanceAction.bind(null, r.attendanceId)}
-                          confirm={{
-                            title: "Remove this attendance record?",
-                            description: `${r.name} will no longer be counted for ${r.serviceTitle}. Use this only to correct a mistake — the change is logged.`,
-                            confirmLabel: "Remove",
-                            destructive: true,
-                          }}
-                        >
-                          <Trash2 aria-hidden />
-                        </ActionButton>
+                        <RemoveButton record={r} />
                       </TableCell>
                     )}
                   </TableRow>
@@ -229,5 +234,25 @@ export default async function AttendanceAdminPage({ searchParams }: PageProps<"/
         </section>
       )}
     </div>
+  );
+}
+
+function RemoveButton({ record: r }: { record: AttendanceEntry }) {
+  return (
+    <ActionButton
+      size="icon"
+      variant="ghost"
+      className="text-muted-foreground hover:bg-danger-soft hover:text-destructive"
+      aria-label={`Remove ${r.name}'s attendance`}
+      action={removeAttendanceAction.bind(null, r.attendanceId)}
+      confirm={{
+        title: "Remove this attendance record?",
+        description: `${r.name} will no longer be counted for ${r.serviceTitle}. Use this only to correct a mistake — the change is logged.`,
+        confirmLabel: "Remove",
+        destructive: true,
+      }}
+    >
+      <Trash2 aria-hidden />
+    </ActionButton>
   );
 }

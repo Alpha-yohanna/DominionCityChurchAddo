@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
+import { ArrowLeft } from "lucide-react";
 import { isPreviewMode } from "@/lib/config";
 import { AuthFormSkeleton } from "@/features/auth/auth-form-skeleton";
 import { AuthHeading } from "@/features/auth/auth-heading";
@@ -24,6 +26,13 @@ type SectionProps = Pick<PageProps<"/sign-in">, "searchParams">;
 export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   return (
     <>
+      <Link
+        href="/"
+        className="group -mt-6 mb-3 -ml-2 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-brand sm:-mt-8 sm:mb-5 lg:mt-0"
+      >
+        <ArrowLeft className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden />
+        Back to Home
+      </Link>
       <AuthHeading
         title="Sign in"
         description="Welcome back. Use the email and password you registered with."

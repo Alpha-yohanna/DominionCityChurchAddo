@@ -18,7 +18,7 @@ export function CopyButton({ value, label = "Copy link" }: { value: string; labe
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         } catch {
-          toast.error("Couldn't copy — select the link and copy it manually.");
+          toast.error("Couldn't copy — select it and copy it manually.");
         }
       }}
     >

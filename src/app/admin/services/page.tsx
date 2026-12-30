@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CalendarPlus, CalendarRange, ChevronRight, Repeat } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DateTile } from "@/components/shared/date-tile";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { WindowStateBadge } from "@/components/shared/status-badges";
@@ -18,24 +19,17 @@ export const metadata: Metadata = { title: "Services & QR" };
 
 function ServiceRows({ services, now }: { services: Service[]; now: Date }) {
   return (
-    <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-xs">
+    <ul className="divide-y overflow-hidden surface">
       {services.map((s) => (
         <li key={s.id}>
           <Link
             href={`/admin/services/${s.id}`}
-            className="flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-none"
+            className="flex items-center gap-4 px-4 py-4 transition-colors hover:bg-brand-50/60 focus-visible:bg-brand-50 sm:px-5 focus-visible:outline-none"
           >
-            <div className="w-14 shrink-0 text-center">
-              <p className="text-[0.68rem] font-semibold tracking-wide text-brand uppercase">
-                {formatDate(s.startsAt).split(",")[0]}
-              </p>
-              <p className="tabular font-heading text-xl leading-tight font-bold text-brand-navy">
-                {new Intl.DateTimeFormat("en-NG", { timeZone: "Africa/Lagos", day: "numeric" }).format(new Date(s.startsAt))}
-              </p>
-            </div>
+            <DateTile iso={s.startsAt} />
             <div className="min-w-0 flex-1">
               <p className="font-semibold text-brand-navy sm:truncate">{s.title}</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="mt-0.5 text-[0.8125rem] text-muted-foreground">
                 {formatDate(s.startsAt)} · {formatTimeRange(s.startsAt, s.endsAt)}
               </p>
               <span className="mt-2 block sm:hidden">
@@ -73,7 +67,7 @@ export default async function ServicesPage({ searchParams }: PageProps<"/admin/s
   const past = showAllPast ? allPast : allPast.slice(0, RECENT_PAST);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <PageHeader
         title="Services & QR codes"
         description="Create services, control check-in, and generate the QR code members scan at the venue."
@@ -97,8 +91,8 @@ export default async function ServicesPage({ searchParams }: PageProps<"/admin/s
         }
       />
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-brand-navy">Upcoming & open</h2>
+      <section className="space-y-4">
+        <h2 className="font-heading text-lg font-bold text-brand-navy">Upcoming & open</h2>
         {upcoming.length === 0 ? (
           <EmptyState
             icon={CalendarRange}
@@ -116,11 +110,11 @@ export default async function ServicesPage({ searchParams }: PageProps<"/admin/s
       </section>
 
       {past.length > 0 && (
-        <section className="space-y-3">
+        <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-brand-navy">{showAllPast ? "All past services" : "Recent services"}</h2>
+            <h2 className="font-heading text-lg font-bold text-brand-navy">{showAllPast ? "All past services" : "Recent services"}</h2>
             {(showAllPast || allPast.length > RECENT_PAST) && (
-              <Link href={showAllPast ? "/admin/services" : "/admin/services?past=all"} className="text-xs font-semibold text-brand hover:underline">
+              <Link href={showAllPast ? "/admin/services" : "/admin/services?past=all"} className="text-sm font-semibold text-brand hover:underline">
                 {showAllPast ? "Show fewer" : "Show all past services"}
               </Link>
             )}

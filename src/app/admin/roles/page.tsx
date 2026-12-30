@@ -28,7 +28,7 @@ export default async function RolesPage() {
         description="Grant the least access each person needs. New members never receive administrative access automatically."
       />
 
-      <section aria-label="Your access" className="flex flex-wrap items-center gap-4 rounded-xl border bg-card p-5 shadow-xs">
+      <section aria-label="Your access" className="flex flex-wrap items-center gap-4 surface p-5 sm:p-6">
         <span className="inline-flex size-11 items-center justify-center rounded-full bg-brand-50 text-brand">
           <ShieldCheck className="size-5" aria-hidden />
         </span>
@@ -49,16 +49,16 @@ export default async function RolesPage() {
       </section>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
-          <h2 className="border-b px-4 py-3 text-sm font-semibold text-brand-navy">Administrators and their roles</h2>
+        <section className="overflow-hidden surface">
+          <h2 className="border-b px-5 py-4 font-heading font-bold text-brand-navy">Administrators and their roles</h2>
           {assignments.length === 0 ? (
             <EmptyState icon={ShieldCheck} title="No roles assigned" className="m-4" />
           ) : (
             <ul className="divide-y">
               {assignments.map((a) => (
-                <li key={a.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                <li key={a.id} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <div className="min-w-0">
-                    <p className="flex flex-wrap items-center gap-2 font-medium text-brand-navy">
+                    <p className="flex flex-wrap items-center gap-2 font-semibold text-brand-navy">
                       {a.userName}
                       {a.userId === user.id && <span className="text-xs font-normal text-muted-foreground">(you)</span>}
                       <Badge variant={a.role === "super_admin" ? "warning" : "info"}>{ROLE_LABELS[a.role]}</Badge>
@@ -99,31 +99,31 @@ export default async function RolesPage() {
           )}
         </section>
 
-        <section className="h-fit rounded-xl border bg-card p-5 shadow-xs">
-          <h2 className="mb-4 text-sm font-semibold text-brand-navy">Assign a role</h2>
+        <section className="h-fit surface p-5 sm:p-6">
+          <h2 className="mb-4 font-heading text-lg font-bold text-brand-navy">Assign a role</h2>
           <AssignRoleForm />
         </section>
       </div>
 
-      <section className="rounded-xl border bg-card p-5 shadow-xs">
-        <h2 className="mb-4 text-sm font-semibold text-brand-navy">What each role can do</h2>
+      <section className="surface p-5 sm:p-6">
+        <h2 className="mb-4 font-heading text-lg font-bold text-brand-navy">What each role can do</h2>
         <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {ADMIN_ROLES.map((r) => (
             <div key={r}>
-              <dt className="text-sm font-medium text-brand-navy">{ROLE_LABELS[r]}</dt>
+              <dt className="text-sm font-semibold text-brand-navy">{ROLE_LABELS[r]}</dt>
               <dd className="mt-0.5 text-sm text-muted-foreground">{ROLE_DESCRIPTIONS[r]}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
-        <h2 className="flex items-center gap-2 border-b px-4 py-3 text-sm font-semibold text-brand-navy">
+      <section className="overflow-hidden surface">
+        <h2 className="flex items-center gap-2 border-b px-5 py-4 font-heading font-bold text-brand-navy">
           <History className="size-4 text-brand" aria-hidden /> Recent administrative activity
         </h2>
         <ul className="divide-y">
           {audit.map((e) => (
-            <li key={e.id} className="flex flex-col gap-0.5 px-4 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-between">
+            <li key={e.id} className="flex flex-col gap-0.5 px-5 py-3.5 text-sm sm:flex-row sm:items-center sm:justify-between">
               <span className="text-brand-navy">
                 <span className="font-medium">{e.actorName ?? "System"}</span> — {e.summary}
               </span>

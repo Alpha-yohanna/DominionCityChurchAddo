@@ -52,7 +52,7 @@ export function SignInForm({ next, previewAccounts }: { next?: string; previewAc
 
   return (
     <>
-      <form onSubmit={onSubmit} noValidate className="space-y-4">
+      <form onSubmit={onSubmit} noValidate className="space-y-5">
         {formError && <FormAlert>{formError}</FormAlert>}
         <FormField htmlFor="signin-email" label="Email address" error={errors.email?.message}>
           <Input
@@ -70,10 +70,10 @@ export function SignInForm({ next, previewAccounts }: { next?: string; previewAc
             autoComplete="current-password"
             {...form.register("password")}
           />
-          <Link href="/forgot-password" className="-mb-1 w-fit justify-self-end py-1.5 text-sm font-semibold text-brand hover:underline">
-            Forgot password?
-          </Link>
         </FormField>
+        <Link href="/forgot-password" className="-mt-3 ml-auto block w-fit py-1.5 text-sm font-semibold text-brand hover:underline">
+          Forgot password?
+        </Link>
         <Button type="submit" size="lg" className="w-full" disabled={pending}>
           {pending && <Spinner label="Signing in" />}
           {pending ? "Signing in…" : "Sign in"}
@@ -81,15 +81,15 @@ export function SignInForm({ next, previewAccounts }: { next?: string; previewAc
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        New to Dominion City Addo Road?{" "}
+        New here?{" "}
         <Link href={withNext("/register", next)} className="font-semibold text-brand hover:underline">
           Create an account
         </Link>
       </p>
 
       {previewAccounts && previewAccounts.length > 0 && (
-        <div className="mt-8 rounded-lg border border-dashed border-brand/30 bg-brand-50 p-4">
-          <p className="text-xs font-semibold tracking-wide text-brand-navy uppercase">Preview accounts</p>
+        <div className="mt-8 rounded-2xl border border-dashed border-brand/30 bg-brand-50 p-4">
+          <p className="text-xs font-semibold text-brand-navy">Preview accounts</p>
           <p className="mt-1 text-xs text-brand-navy">
             Sample sign-ins for reviewing each role. Password: <code className="font-semibold">{previewAccounts[0].password}</code>
           </p>
@@ -102,10 +102,10 @@ export function SignInForm({ next, previewAccounts }: { next?: string; previewAc
                   form.setValue("email", a.email, { shouldValidate: true });
                   form.setValue("password", a.password, { shouldValidate: true });
                 }}
-                className="flex items-center justify-between rounded-lg bg-card px-3 py-2 text-left text-xs ring-1 ring-border hover:ring-brand/40"
+                className="flex min-w-0 items-center justify-between gap-3 rounded-lg bg-card px-3 py-2.5 text-left text-xs ring-1 ring-border transition-shadow hover:ring-brand/40"
               >
                 <span className="font-medium text-brand-navy">{a.label}</span>
-                <span className="text-muted-foreground">{a.email}</span>
+                <span className="min-w-0 truncate text-muted-foreground">{a.email}</span>
               </button>
             ))}
           </div>

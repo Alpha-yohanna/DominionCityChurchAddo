@@ -48,7 +48,7 @@ export function ForgotPasswordForm() {
   if (sent) {
     return (
       <div>
-        <div role="status" className="border-l-4 border-brand bg-brand-50 px-5 py-5">
+        <div role="status" className="rise rounded-2xl bg-brand-50 p-6">
           <p className="flex items-center gap-2.5 font-heading text-lg font-bold text-brand-navy">
             <MailCheck className="size-5 text-brand" aria-hidden /> Check your email
           </p>

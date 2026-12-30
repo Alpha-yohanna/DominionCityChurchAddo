@@ -7,6 +7,7 @@ import type {
   FollowUpOutcome,
   FollowUpStatus,
   Gender,
+  MediaCategory,
   ReferralSource,
   ServiceType,
   CheckInWindowState,
@@ -28,9 +29,18 @@ export const ROLE_LABELS: Record<AdminRole, string> = {
 export const ROLE_DESCRIPTIONS: Record<AdminRole, string> = {
   follow_up_volunteer: "Works only on follow-up cases assigned to them.",
   attendance_admin: "Manages services, QR codes, attendance records and follow-up.",
-  content_admin: "Creates, schedules and publishes announcements and flyers.",
+  content_admin: "Creates and publishes announcements, flyers and videos.",
   leadership_viewer: "Views aggregate attendance reporting.",
   super_admin: "Manages roles and has full administrative access.",
+};
+
+export const MEDIA_CATEGORY_LABELS: Record<MediaCategory, string> = {
+  sermons: "Sermons",
+  services: "Church services",
+  worship: "Worship",
+  testimonies: "Testimonies",
+  events: "Events",
+  clips: "Short clips",
 };
 
 export const GENDER_LABELS: Record<Gender, string> = {

@@ -20,6 +20,7 @@ import type {
   FollowUpOutcome,
   FollowUpStatus,
   Gender,
+  MediaItem,
   MemberDetail,
   MemberListItem,
   Profile,
@@ -138,6 +139,11 @@ export interface AnnouncementInput {
   expiresAt: string | null;
   status: AnnouncementStatus;
 }
+
+export type MediaInput = Pick<
+  MediaItem,
+  "title" | "description" | "sourceUrl" | "category" | "orientation" | "featured" | "onHomepage" | "published"
+>;
 
 export interface UploadedImage {
   contentType: string;
@@ -274,6 +280,17 @@ export interface Repository {
     image: UploadedImage | null | "remove",
   ): Promise<Announcement>;
   setAnnouncementStatus(actor: Actor, id: string, status: AnnouncementStatus): Promise<void>;
+
+  // Media Centre, in the church's chosen order
+  /** Public: published videos only. */
+  listPublishedMedia(limit: number): Promise<MediaItem[]>;
+  listAllMedia(actor: Actor): Promise<MediaItem[]>;
+  getMedia(actor: Actor, id: string): Promise<MediaItem | null>;
+  /** Adds a video at the front of the list (id null) or updates one. */
+  saveMedia(actor: Actor, id: string | null, input: MediaInput, image: UploadedImage | null | "remove"): Promise<MediaItem>;
+  setMediaPublished(actor: Actor, id: string, published: boolean): Promise<void>;
+  moveMedia(actor: Actor, id: string, direction: "up" | "down"): Promise<void>;
+  deleteMedia(actor: Actor, id: string): Promise<void>;
 
   // Roles
   listRoleAssignments(actor: Actor): Promise<RoleAssignment[]>;

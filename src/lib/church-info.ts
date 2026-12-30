@@ -58,12 +58,16 @@ export interface SocialLink {
   href: string;
 }
 
+/** Plays on this site at LIVE_PATH. */
+export const LIVE_STREAM_URL = "https://www.youtube.com/live/CckuAhTDQu8?si=6oVfJ9bZ2PbfBS4R";
+export const LIVE_PATH = "/watch/live";
+
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   {
     platform: "youtube",
     name: "YouTube Live",
     detail: "Watch live service",
-    href: "https://www.youtube.com/live/CckuAhTDQu8?si=6oVfJ9bZ2PbfBS4R",
+    href: LIVE_STREAM_URL,
   },
   {
     platform: "tiktok",

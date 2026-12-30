@@ -23,7 +23,7 @@ export default async function SchedulesPage() {
   const schedules = await getRepository().listSchedules(toActor(user));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Link href="/admin/services" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline">
         <ArrowLeft className="size-4" aria-hidden /> All services
       </Link>
@@ -33,9 +33,9 @@ export default async function SchedulesPage() {
         actions={<NewScheduleDialog />}
       />
 
-      <section className="flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-3 surface p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-semibold text-brand-navy">Generate upcoming services</h2>
+          <h2 className="font-heading text-lg font-bold text-brand-navy">Generate upcoming services</h2>
           <p className="mt-1 text-sm text-muted-foreground">Creates services from every active schedule. Edit any single date afterwards.</p>
         </div>
         <GenerateServicesForm />
@@ -44,11 +44,11 @@ export default async function SchedulesPage() {
       {schedules.length === 0 ? (
         <EmptyState icon={Repeat} title="No recurring schedules" description="Add your Sunday and midweek services to generate them automatically." />
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-xs">
+        <ul className="divide-y overflow-hidden surface">
           {schedules.map((s) => (
-            <li key={s.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <li key={s.id} className="flex flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <p className="flex items-center gap-2 font-medium text-brand-navy">
+                <p className="flex items-center gap-2 font-semibold text-brand-navy">
                   {s.title}
                   {!s.active && <Badge variant="neutral">Paused</Badge>}
                 </p>

@@ -31,9 +31,9 @@ export function FollowUpFilters({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2" aria-label="Filters">
+    <div className="grid w-full gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center" aria-label="Filters">
       <Select value={sp.get("status") ?? "open"} onValueChange={(v) => set("status", v === "open" ? "" : v)}>
-        <SelectTrigger className="w-48" aria-label="Status">
+        <SelectTrigger className="w-full sm:w-48" aria-label="Status">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -50,7 +50,7 @@ export function FollowUpFilters({
       {isManager && (
         <>
           <Select value={sp.get("service") ?? ALL} onValueChange={(v) => set("service", v)}>
-            <SelectTrigger className="w-56" aria-label="Service">
+            <SelectTrigger className="w-full sm:w-56" aria-label="Service">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="max-h-80">
@@ -63,7 +63,7 @@ export function FollowUpFilters({
             </SelectContent>
           </Select>
           <Select value={sp.get("assignee") ?? ALL} onValueChange={(v) => set("assignee", v)}>
-            <SelectTrigger className="w-48" aria-label="Assigned volunteer">
+            <SelectTrigger className="w-full sm:w-48" aria-label="Assigned volunteer">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

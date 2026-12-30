@@ -81,7 +81,7 @@ export function OnboardingForm({ defaults, next }: { defaults: Partial<Values>; 
       <ol className="flex items-center gap-3 text-xs font-medium" aria-label="Progress">
         {[1, 2].map((n) => (
           <li key={n} className="flex flex-1 flex-col gap-1.5" aria-current={step === n ? "step" : undefined}>
-            <span className={cn("h-1 rounded-full", step >= n ? "bg-brand" : "bg-border")} />
+            <span className={cn("h-1.5 rounded-full transition-colors duration-300", step >= n ? "bg-brand" : "bg-border")} />
             <span className={step >= n ? "text-brand" : "text-muted-foreground"}>
               {n === 1 ? "About you" : "Your visit"}
             </span>
@@ -163,7 +163,7 @@ export function OnboardingForm({ defaults, next }: { defaults: Partial<Values>; 
         </FormField>
 
         {firstTimer === "yes" && (
-          <div className="space-y-5 rounded-xl border bg-brand-50/50 p-4">
+          <div className="space-y-5 rise rounded-2xl bg-brand-50 p-4 sm:p-5">
             <p className="text-sm text-brand-navy">
               We&apos;re so glad you&apos;re here! Two quick questions help our welcome team say hello properly.
             </p>
@@ -211,7 +211,6 @@ export function OnboardingForm({ defaults, next }: { defaults: Partial<Values>; 
                     label="Preferred contact time"
                     value={field.value}
                     onChange={field.onChange}
-                    columns={4}
                     invalid={!!errors.preferredContactPeriod}
                     describedBy={errors.preferredContactPeriod ? "preferredContactPeriod-msg" : undefined}
                     options={CONTACT_PERIODS.map((p) => ({ value: p, label: CONTACT_PERIOD_LABELS[p] }))}

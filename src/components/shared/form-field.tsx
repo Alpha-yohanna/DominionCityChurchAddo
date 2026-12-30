@@ -25,8 +25,8 @@ export function FormField({
   optional?: boolean;
 }) {
   return (
-    <div className={cn("grid gap-1.5", className)}>
-      <Label htmlFor={htmlFor} className="text-[0.8rem] font-medium text-brand-navy">
+    <div className={cn("grid content-start gap-2", className)}>
+      <Label htmlFor={htmlFor} className="text-sm font-semibold text-brand-navy">
         {label}
         {optional && <span className="font-normal text-muted-foreground"> (optional)</span>}
       </Label>
@@ -34,7 +34,7 @@ export function FormField({
       {(error || hint) && (
         <p
           id={`${htmlFor}-msg`}
-          className={cn("text-xs", error ? "text-destructive" : "text-muted-foreground")}
+          className={cn("text-[0.8125rem] leading-snug", error ? "text-destructive" : "text-muted-foreground")}
           role={error ? "alert" : undefined}
         >
           {error ?? hint}

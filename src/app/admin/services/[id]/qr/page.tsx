@@ -48,9 +48,9 @@ export default async function QrPosterPage({ params }: PageProps<"/admin/service
           <code className="font-semibold">NEXT_PUBLIC_APP_URL</code> to the app&apos;s public address first.
         </FormAlert>
       )}
-      <article className="mx-auto flex max-w-xl flex-col items-center rounded-xl border bg-white px-6 py-10 text-center sm:px-8 print:border-0">
+      <article className="mx-auto flex max-w-xl flex-col items-center rounded-3xl border bg-white px-6 py-10 text-center sm:px-8 print:border-0">
         <Logo />
-        <h1 className="mt-8 font-heading text-4xl leading-[1.05] font-extrabold text-brand-navy">{service.title}</h1>
+        <h1 className="mt-8 display-type text-4xl text-brand-navy">{service.title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {formatLongDate(service.startsAt)} · {formatTimeRange(service.startsAt, service.endsAt)}
         </p>

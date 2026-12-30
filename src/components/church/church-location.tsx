@@ -15,17 +15,17 @@ export function ChurchLocation() {
   return (
     <section
       aria-labelledby="location-heading"
-      className="flex flex-col gap-5 rounded-2xl border bg-card p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-6"
+      className="flex flex-col gap-5 surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
     >
       <div className="flex gap-4">
         <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand">
           <MapPin className="size-5" aria-hidden />
         </span>
         <div>
-          <h2 id="location-heading" className="text-xs font-semibold tracking-[0.14em] text-brand uppercase">
+          <h2 id="location-heading" className="text-sm font-semibold text-brand">
             Find us
           </h2>
-          <address className="mt-1.5 text-sm leading-relaxed text-muted-foreground not-italic">
+          <address className="mt-1 text-sm leading-relaxed text-muted-foreground not-italic">
             <strong className="block font-heading text-xl font-bold text-brand-navy">{CHURCH_ADDRESS.venue}</strong>
             <AddressLines />
           </address>
@@ -33,7 +33,7 @@ export function ChurchLocation() {
       </div>
       <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
         <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
-          Get Directions
+          Get directions
           <ArrowUpRight data-icon="inline-end" aria-hidden />
           <span className="sr-only">(opens in a new tab)</span>
         </a>

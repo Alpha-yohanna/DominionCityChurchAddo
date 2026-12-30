@@ -51,10 +51,10 @@ export function CaseRow({
     <CaseSheet item={item} isManager={isManager} staff={staff} canViewMember={canViewMember}>
       <button
         type="button"
-        className="flex w-full items-center gap-4 px-4 py-3.5 text-left transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-none"
+        className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 text-left transition-colors hover:bg-brand-50/60 focus-visible:bg-brand-50 sm:flex-nowrap focus-visible:outline-none"
       >
-        <div className="min-w-0 flex-1">
-          <p className="flex flex-wrap items-center gap-2 font-medium text-brand-navy">
+        <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
+          <p className="flex flex-wrap items-center gap-2 font-semibold text-brand-navy">
             {item.personName}
             <Badge variant={item.context === "first_visit" ? "warning" : "info"}>
               {item.context === "first_visit" ? "First visit" : "Not present"}
@@ -70,7 +70,7 @@ export function CaseRow({
           {item.assignedToName ?? <span className="text-warning">Unassigned</span>}
         </div>
         <FollowUpStatusBadge status={item.status} />
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+        <ChevronRight className="ml-auto size-4 shrink-0 text-muted-foreground sm:ml-0" aria-hidden />
       </button>
     </CaseSheet>
   );
@@ -142,9 +142,9 @@ function CaseSheet({
       }}
     >
       <SheetTrigger asChild>{children}</SheetTrigger>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-md">
+      <SheetContent className="overflow-y-auto data-[side=right]:w-full data-[side=right]:sm:max-w-md">
         <SheetHeader className="border-b">
-          <SheetTitle className="font-heading text-xl text-brand-navy">{item.personName}</SheetTitle>
+          <SheetTitle className="pr-8 text-2xl text-brand-navy">{item.personName}</SheetTitle>
           <SheetDescription>{FOLLOW_UP_CONTEXT_LABELS[item.context]}</SheetDescription>
           {canViewMember && (
             <Link href={`/admin/members/${item.personId}`} className="text-sm font-medium text-brand hover:underline">
@@ -153,7 +153,7 @@ function CaseSheet({
           )}
         </SheetHeader>
 
-        <div className="space-y-6 px-4 pb-8">
+        <div className="space-y-6 px-5 pb-10">
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
             <div className="col-span-2">
               <dt className="text-xs text-muted-foreground">Phone</dt>
@@ -201,7 +201,7 @@ function CaseSheet({
           </dl>
 
           {isManager && caseOpen && (
-            <section className="space-y-2 rounded-lg border p-3.5">
+            <section className="space-y-2 rounded-xl border p-4">
               <h3 className="text-sm font-semibold text-brand-navy">Assign to a volunteer</h3>
               <div className="flex gap-2">
                 <Select value={assignee} onValueChange={setAssignee}>
@@ -227,7 +227,7 @@ function CaseSheet({
           )}
 
           {caseOpen && (
-            <section className="space-y-3 rounded-lg border p-3.5">
+            <section className="space-y-3 rounded-xl border p-4">
               <h3 className="text-sm font-semibold text-brand-navy">Record a contact attempt</h3>
               <div className="grid grid-cols-2 gap-2">
                 <Select value={activityType} onValueChange={(v) => setActivityType(v as FollowUpActivityType)}>

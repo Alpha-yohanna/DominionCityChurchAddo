@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CopyCheck, GitMerge, Users } from "lucide-react";
+import { ChevronRight, CopyCheck, GitMerge, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { FilterTabs } from "@/components/admin/filter-tabs";
@@ -16,6 +16,7 @@ import { getRepository } from "@/lib/data";
 import { MEMBER_CATEGORIES, NEW_MEMBER_DAYS, type MemberCategory } from "@/lib/data/repository";
 import { formatDate } from "@/lib/datetime";
 import { formatPhone } from "@/lib/phone";
+import { cn } from "@/lib/utils";
 import type { MemberListItem } from "@/lib/domain/types";
 
 export const metadata: Metadata = { title: "Members" };
@@ -59,7 +60,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/admin/me
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <PageHeader title="Members" description="Everyone the church has a record of. Open a person to see their registration details and attendance history." />
 
       <section className="space-y-4">
@@ -73,12 +74,12 @@ export default async function MembersPage({ searchParams }: PageProps<"/admin/me
         />
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <SearchBox placeholder="Search by name, email or phone" />
-          <p className="flex gap-3 text-sm text-muted-foreground">
-            Sort:
-            <Link href={hrefWith({ sort: undefined, category: category === "new" ? undefined : category })} className={sort === "name" ? "font-semibold text-brand-navy" : "hover:underline"} aria-current={sort === "name"}>
+          <p className="flex items-center gap-1 text-sm text-muted-foreground">
+            <span className="mr-1">Sort by</span>
+            <Link href={hrefWith({ sort: undefined, category: category === "new" ? undefined : category })} className={cn("rounded-lg px-3 py-2 transition-colors", sort === "name" ? "bg-brand-50 font-semibold text-brand" : "hover:bg-muted hover:text-brand-navy")} aria-current={sort === "name"}>
               Name
             </Link>
-            <Link href={hrefWith({ sort: "newest" })} className={sort === "newest" ? "font-semibold text-brand-navy" : "hover:underline"} aria-current={sort === "newest"}>
+            <Link href={hrefWith({ sort: "newest" })} className={cn("rounded-lg px-3 py-2 transition-colors", sort === "newest" ? "bg-brand-50 font-semibold text-brand" : "hover:bg-muted hover:text-brand-navy")} aria-current={sort === "newest"}>
               Newest
             </Link>
           </p>
@@ -90,18 +91,37 @@ export default async function MembersPage({ searchParams }: PageProps<"/admin/me
             description={q || category ? "Check the spelling, or choose another category." : "People appear here once they register and verify their email."}
           />
         ) : (
-          <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
-            <p className="border-b px-4 py-3 text-sm text-muted-foreground">
+          <div className="overflow-hidden surface">
+            <p className="border-b px-5 py-4 text-sm text-muted-foreground">
               <strong className="tabular font-semibold text-brand-navy">{members.total}</strong> {members.total === 1 ? "person" : "people"}
             </p>
-            <div className="overflow-x-auto">
+            {/* Phones get a list: a six-column table would run off the side. */}
+            <ul className="divide-y md:hidden">
+              {members.items.map((m) => (
+                <li key={m.id}>
+                  <Link href={`/admin/members/${m.id}`} className="flex items-center gap-3 px-5 py-4 transition-colors active:bg-brand-50">
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-brand-navy">
+                        {m.name}
+                        {!m.hasAccount && <Badge variant="neutral">No account</Badge>}
+                      </span>
+                      <span className="tabular mt-0.5 block text-[0.8125rem] text-muted-foreground">
+                        {formatPhone(m.phone)} · {m.attendanceCount} service{m.attendanceCount === 1 ? "" : "s"}
+                      </span>
+                    </span>
+                    <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden md:block">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="pl-4">Name</TableHead>
+                    <TableHead className="pl-5">Name</TableHead>
                     <TableHead>Phone</TableHead>
-                    <TableHead className="hidden md:table-cell">Email</TableHead>
-                    <TableHead className="hidden sm:table-cell">Added</TableHead>
+                    <TableHead>Email</TableHead>
+                    <TableHead>Added</TableHead>
                     <TableHead className="text-right">Services</TableHead>
                     <TableHead className="hidden pr-4 lg:table-cell">Last attended</TableHead>
                   </TableRow>
@@ -109,8 +129,8 @@ export default async function MembersPage({ searchParams }: PageProps<"/admin/me
                 <TableBody>
                   {members.items.map((m) => (
                     <TableRow key={m.id}>
-                      <TableCell className="pl-4">
-                        <Link href={`/admin/members/${m.id}`} className="font-medium text-brand-navy hover:text-brand hover:underline">
+                      <TableCell className="pl-5">
+                        <Link href={`/admin/members/${m.id}`} className="font-semibold text-brand-navy hover:text-brand hover:underline">
                           {m.name}
                         </Link>
                         {!m.hasAccount && (
@@ -120,8 +140,8 @@ export default async function MembersPage({ searchParams }: PageProps<"/admin/me
                         )}
                       </TableCell>
                       <TableCell className="tabular whitespace-nowrap">{formatPhone(m.phone)}</TableCell>
-                      <TableCell className="hidden max-w-56 truncate md:table-cell">{m.email ?? "—"}</TableCell>
-                      <TableCell className="hidden whitespace-nowrap sm:table-cell">{formatDate(m.createdAt)}</TableCell>
+                      <TableCell className="max-w-56 truncate">{m.email ?? "—"}</TableCell>
+                      <TableCell className="whitespace-nowrap">{formatDate(m.createdAt)}</TableCell>
                       <TableCell className="tabular text-right">{m.attendanceCount}</TableCell>
                       <TableCell className="hidden pr-4 whitespace-nowrap lg:table-cell">{formatDate(m.lastAttendedAt)}</TableCell>
                     </TableRow>
@@ -137,7 +157,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/admin/me
       {canMerge && (
         <section className="space-y-4">
           <div>
-            <h2 className="flex items-center gap-2 font-semibold text-brand-navy">
+            <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-brand-navy">
               <CopyCheck className="size-4 text-brand" aria-hidden /> Possible duplicate records
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -152,7 +172,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/admin/me
               {duplicates.map((group) => {
                 const keeper = pickKeeper(group.people);
                 return (
-                  <article key={`${group.matchOn}-${group.people.map((p) => p.id).join("-")}`} className="rounded-xl border bg-card p-4 shadow-xs">
+                  <article key={`${group.matchOn}-${group.people.map((p) => p.id).join("-")}`} className="surface p-5">
                     <Badge variant="warning">Same {group.matchOn === "email" ? "email address" : "phone number"}</Badge>
                     <ul className="mt-3 divide-y">
                       {group.people.map((p) => (

@@ -17,9 +17,9 @@ const MAX_SHOWN = 60;
 // Not async: the permanent church information shows at once and never waits for announcements.
 export default function AnnouncementsPage() {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <PageHeader
-        title="Church Announcements & Updates"
+        title="Church announcements"
         description="Service times, programmes and news from the Dominion City Addo Road family."
       />
       <SundayServiceSchedule />
@@ -60,9 +60,9 @@ async function LatestAnnouncements() {
 function FeedSkeleton() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading announcements">
-      <Skeleton className="h-64 rounded-xl" />
-      <Skeleton className="h-64 rounded-xl" />
-      <Skeleton className="hidden h-64 rounded-xl lg:block" />
+      <Skeleton className="h-52 rounded-2xl" />
+      <Skeleton className="h-52 rounded-2xl" />
+      <Skeleton className="hidden h-52 rounded-2xl lg:block" />
     </div>
   );
 }

@@ -29,7 +29,7 @@ export default async function AnnouncementsAdminPage({ searchParams }: PageProps
   const items = filter ? rows.filter((r) => r.visibility === filter) : rows;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
         title="Announcements & flyers"
         description="Shown on the public homepage and in the app between their publish and expiry dates, newest first. Nothing is sent by email, SMS or WhatsApp."
@@ -64,16 +64,16 @@ export default async function AnnouncementsAdminPage({ searchParams }: PageProps
       ) : items.length === 0 ? (
         <EmptyState icon={Megaphone} title="No announcements yet" description="Create one to share news, programmes and weekly flyers with members." />
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-xs">
+        <ul className="divide-y overflow-hidden surface">
           {items.map(({ a, visibility }) => {
             return (
-              <li key={a.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center">
+              <li key={a.id} className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate font-medium text-brand-navy">{a.title}</p>
+                    <p className="font-semibold break-words text-brand-navy">{a.title}</p>
                     <VisibilityBadge visibility={visibility} />
                   </div>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
+                  <p className="mt-1 text-[0.8125rem] text-muted-foreground">
                     {a.publishAt ? `${visibility === "scheduled" ? "Goes live" : "Published"} ${formatDateTime(a.publishAt)}` : "Not published"}
                     {a.expiresAt && ` · ${visibility === "expired" ? "Expired" : "Expires"} ${formatDateTime(a.expiresAt)}`}
                     {a.imageUrl && " · Has flyer"}

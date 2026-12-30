@@ -56,7 +56,7 @@ export function RegisterForm({ next }: { next?: string }) {
           Sign in
         </Link>
       </p>
-      <form onSubmit={onSubmit} noValidate className="space-y-4">
+      <form onSubmit={onSubmit} noValidate className="space-y-5">
         {formError && <FormAlert>{formError}</FormAlert>}
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField htmlFor="register-firstName" label="First name" error={errors.firstName?.message}>

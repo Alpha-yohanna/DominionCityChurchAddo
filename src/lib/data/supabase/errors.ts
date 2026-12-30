@@ -2,6 +2,9 @@ import "server-only";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { DataAccessError } from "@/lib/data/repository";
 
+/** Missing tables and functions already reported, so a pending migration is logged once, not on every page view. */
+const reported = new Set<string>();
+
 /**
  * Maps database errors to DataAccessError. PT4xx codes are raised on purpose by
  * our SQL functions with user-facing messages; every other message is internal,
@@ -26,7 +29,11 @@ export function toDataAccessError(error: PostgrestError): DataAccessError {
     case "22P02": // invalid_text_representation
       return new DataAccessError("invalid", "Some of the details aren't valid. Please check them and try again.");
     case "PGRST202": // function not found: a migration has not been applied
-      console.error("[database] missing function:", error.message);
+    case "PGRST205": // table not found: the same
+      if (!reported.has(error.message)) {
+        reported.add(error.message);
+        console.warn("[database] A migration in supabase/migrations hasn't been applied to this database:", error.message);
+      }
       return new DataAccessError(
         "invalid",
         "This feature needs a database update that hasn't been applied yet. See Supabase setup in the README.",

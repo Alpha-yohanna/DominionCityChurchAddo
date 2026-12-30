@@ -31,7 +31,7 @@ declare
   t record;
   member uuid := gen_random_uuid(); volunteer uuid := gen_random_uuid(); att_admin uuid := gen_random_uuid();
   viewer uuid := gen_random_uuid(); editor uuid := gen_random_uuid(); super uuid := gen_random_uuid(); unverified uuid := gen_random_uuid();
-  svc uuid; svc_prev uuid; c_mine uuid; c_other uuid; other uuid; n integer; j jsonb;
+  svc uuid; svc_prev uuid; c_mine uuid; c_other uuid; other uuid; n integer; j jsonb; j2 jsonb; c_role text;
 begin
   -- Structure: RLS on, and no direct writes for API roles.
   for t in select c.oid, c.relname, c.relrowsecurity from pg_class c
@@ -124,6 +124,28 @@ begin
     end loop;
     perform pg_temp.act_as(null);
     perform pg_temp.expect_denied(format('select public.admin_update_member(%L, ''X'', ''Y'')', member), 'signed-out edit');
+  end if;
+
+  -- Media Centre (only once 20261229120000_media_centre.sql is applied)
+  if to_regclass('public.media_items') is not null then
+    perform set_config('role', 'none', true);
+    perform pg_temp.expect((select relrowsecurity from pg_class where oid = 'public.media_items'::regclass), 'RLS enabled on media_items');
+    foreach c_role in array array['anon', 'authenticated'] loop
+      perform pg_temp.expect(not has_table_privilege(c_role, 'public.media_items', 'INSERT, UPDATE, DELETE, TRUNCATE'), 'no direct writes on media_items');
+      perform pg_temp.expect(not has_column_privilege(c_role, 'public.media_items', 'created_by', 'SELECT'), 'who added a video is unreadable');
+    end loop;
+    perform pg_temp.act_as(editor);
+    j := to_jsonb(public.save_media_item(null, 'Security check hidden', '', 'https://www.youtube.com/watch?v=AAAAAAAAAAA', 'sermons', 'landscape', false, false, false));
+    j2 := to_jsonb(public.save_media_item(null, 'Security check shown', '', 'https://www.youtube.com/watch?v=BBBBBBBBBBB', 'sermons', 'landscape', false, false, true));
+    perform pg_temp.expect((select count(*) = 2 from public.media_items where title like 'Security check %'), 'content admin sees unpublished videos');
+    foreach other in array array[null, member, viewer, volunteer, att_admin] loop
+      perform pg_temp.act_as(other);
+      perform pg_temp.expect((select array_agg(m.title) = array['Security check shown'] from public.media_items m where m.title like 'Security check %'), 'only published videos are public');
+      perform pg_temp.expect_denied(format('select public.set_media_published(%L, true)', j ->> 'id'), 'publishes a video without permission');
+      perform pg_temp.expect_denied(format('select public.delete_media_item(%L)', j2 ->> 'id'), 'deletes a video without permission');
+      perform pg_temp.expect_denied(format('select public.move_media_item(%L, true)', j2 ->> 'id'), 'reorders videos without permission');
+      perform pg_temp.expect_denied('select public.save_media_item(null, ''Title'', '''', ''https://www.youtube.com/watch?v=CCCCCCCCCCC'', ''sermons'', ''landscape'', false, false, true)', 'adds a video without permission');
+    end loop;
   end if;
 
   -- Super admin

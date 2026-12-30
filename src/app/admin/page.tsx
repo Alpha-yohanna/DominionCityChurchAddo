@@ -34,7 +34,7 @@ const RECENT = 6;
 
 function Metric({ label, value, hint }: { label: string; value: string | number; hint: string }) {
   return (
-    <div className="bg-card p-4 last:col-span-2 lg:last:col-span-1">
+    <div className="bg-card p-4 sm:p-5 last:col-span-2 lg:last:col-span-1">
       <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className="tabular mt-1 font-heading text-2xl font-bold text-brand-navy">{value}</dd>
       <dd className="mt-1 text-xs text-muted-foreground">{hint}</dd>
@@ -46,7 +46,7 @@ function ServiceMetrics({ summary }: { summary: ServiceSummary }) {
   const comp = summary.comparisonService;
   const cameBack = summary.comparisonAttendees - summary.notPresentFromComparison;
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border lg:grid-cols-5">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border lg:grid-cols-5">
       <Metric label="Attendees" value={summary.uniqueAttendees} hint="One check-in per person" />
       <Metric label="First-time" value={summary.firstTimers} hint="First recorded visit" />
       <Metric label="Returning" value={summary.returningAttendees} hint="Attended before" />
@@ -92,7 +92,7 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
   const comp = summary?.comparisonService;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
         title="Overview"
         description="Membership, attendance and follow-up at Dominion City Addo Road."
@@ -129,7 +129,7 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
           label="Latest service attendance"
           value={latestFigures ? latestFigures.uniqueAttendees : "—"}
           icon={Users}
-          tone="brand"
+          featured
           hint={latest ? `${latest.title}, ${formatDate(latest.startsAt)}` : "No service has taken place yet"}
           href={latest && canSeeAttendance ? `/admin/attendance?service=${latest.id}` : undefined}
         />
@@ -157,13 +157,13 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
       </section>
 
       {selected && summary ? (
-        <section aria-labelledby="service-report" className="space-y-5 rounded-xl border bg-card p-4 shadow-xs sm:p-5">
+        <section aria-labelledby="service-report" className="space-y-6 surface p-5 sm:p-7">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <h2 id="service-report" className="font-semibold text-brand-navy">
+              <h2 id="service-report" className="font-heading text-xl font-bold text-brand-navy">
                 Service report: {selected.title}
               </h2>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {formatDate(selected.startsAt)} · {SERVICE_TYPE_LABELS[selected.serviceType]}
                 {comp && ` · compared with ${formatDate(comp.startsAt)}`}
               </p>
@@ -201,7 +201,7 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
           )}
 
           <div>
-            <h3 className="text-sm font-semibold text-brand-navy">Attendance trend</h3>
+            <h3 className="font-heading font-bold text-brand-navy">Attendance trend</h3>
             {trend.some((p) => p.attendees > 0) ? (
               <>
                 <p className="mb-3 text-xs text-muted-foreground">
@@ -275,10 +275,10 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
 
 function RecentList({ title, href, empty, children }: { title: string; href: string; empty: string; children: React.ReactNode[] }) {
   return (
-    <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
-      <div className="flex items-center justify-between border-b px-4 py-3">
-        <h2 className="text-sm font-semibold text-brand-navy">{title}</h2>
-        <Link href={href} className="text-xs font-semibold text-brand hover:underline">
+    <section className="overflow-hidden surface">
+      <div className="flex items-center justify-between border-b px-5 py-4">
+        <h2 className="font-heading font-bold text-brand-navy">{title}</h2>
+        <Link href={href} className="text-sm font-semibold text-brand hover:underline">
           View all
         </Link>
       </div>
@@ -294,9 +294,9 @@ function RecentList({ title, href, empty, children }: { title: string; href: str
 function RecentRow({ href, name, detail, when, badge }: { href: string; name: string; detail: string; when: string; badge?: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-muted/50">
+      <Link href={href} className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-brand-50/60">
         <span className="min-w-0">
-          <span className="flex items-center gap-2 text-sm font-medium text-brand-navy">
+          <span className="flex items-center gap-2 text-sm font-semibold text-brand-navy">
             <span className="truncate">{name}</span>
             {badge && <span className="hidden sm:inline-flex">{badge}</span>}
           </span>

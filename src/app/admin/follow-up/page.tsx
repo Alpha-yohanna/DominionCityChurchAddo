@@ -59,7 +59,7 @@ export default async function FollowUpPage({ searchParams }: PageProps<"/admin/f
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
         title={isManager ? "Follow-up workspace" : "My follow-up assignments"}
         description={
@@ -70,7 +70,7 @@ export default async function FollowUpPage({ searchParams }: PageProps<"/admin/f
       />
 
       <section aria-label="Follow-up progress" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Outstanding" value={counts.open} icon={HeartHandshake} tone="warning" hint="Still to be completed" />
+        <StatCard label="Outstanding" value={counts.open} icon={HeartHandshake} featured hint="Still to be completed" />
         {isManager && (
           <StatCard label="Unassigned" value={counts.unassigned} icon={UserRoundX} hint="Need a volunteer" href="/admin/follow-up?assignee=unassigned" />
         )}
@@ -96,8 +96,8 @@ export default async function FollowUpPage({ searchParams }: PageProps<"/admin/f
           description={counts.total === 0 && isManager ? "A case opens automatically when someone checks in for the first time. You can also open cases for people who missed a service from the Overview page." : isManager ? "Try a different status or service." : "When a coordinator assigns someone to you, they'll appear here."}
         />
       ) : (
-        <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
-          <p className="border-b px-4 py-3 text-sm text-muted-foreground">
+        <section className="overflow-hidden surface">
+          <p className="border-b px-5 py-4 text-sm text-muted-foreground">
             <strong className="tabular font-semibold text-brand-navy">{cases.length}</strong> case{cases.length === 1 ? "" : "s"}
           </p>
           <ul className="divide-y">

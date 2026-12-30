@@ -189,7 +189,7 @@ export function QrScanner() {
   const live = state.step === "scanning";
   return (
     <div className="space-y-4">
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-brand-navy text-white">
+      <div className="relative aspect-square overflow-hidden rounded-3xl bg-brand-navy text-white shadow-lift">
         <video ref={video} muted playsInline aria-label="Camera view" className={live ? "size-full object-cover" : "size-full opacity-0"} />
         {live && <Frame />}
         {!live && (
@@ -243,7 +243,7 @@ function Message({ icon, title, children, alert }: { icon: ReactNode; title: str
 }
 
 function Frame() {
-  const corner = "absolute size-10 border-white";
+  const corner = "absolute size-11 border-white";
   return (
     <div aria-hidden className="pointer-events-none absolute inset-[14%]">
       <span className={`${corner} top-0 left-0 border-t-4 border-l-4`} />

@@ -10,6 +10,7 @@ import type {
   FollowUpOutcome,
   FollowUpStatus,
   Gender,
+  MediaItem,
   ReferralSource,
   Service,
   ServiceSchedule,
@@ -114,6 +115,8 @@ export interface PAnnouncement {
   updatedAt: string;
 }
 
+export type PMedia = Omit<MediaItem, "imageUrl"> & { imageId: string | null };
+
 export interface PRole {
   id: string;
   userId: string;
@@ -143,6 +146,8 @@ export interface PreviewStore {
   cases: PCase[];
   activities: PActivity[];
   announcements: Map<string, PAnnouncement>;
+  /** Media Centre videos in display order. Starts empty: videos are added at /admin/media. */
+  videos: PMedia[];
   media: Map<string, { contentType: string; bytes: Uint8Array }>;
   roles: PRole[];
   audit: PAudit[];
@@ -212,6 +217,7 @@ function seed(now: Date): PreviewStore {
     cases: [],
     activities: [],
     announcements: new Map(),
+    videos: [],
     media: new Map(),
     roles: [],
     audit: [],

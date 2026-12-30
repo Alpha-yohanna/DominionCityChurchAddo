@@ -4,6 +4,7 @@ import {
   FOLLOW_UP_ACTIVITY_TYPES,
   FOLLOW_UP_OUTCOMES,
   GENDERS,
+  MEDIA_CATEGORIES,
   SERVICE_TYPES,
 } from "@/lib/domain/types";
 import { normalisePhone } from "@/lib/phone";
@@ -96,6 +97,21 @@ export const announcementFormSchema = z
     }
   });
 export type AnnouncementFormInput = z.input<typeof announcementFormSchema>;
+
+const flag = z.enum(["0", "1"]);
+
+/** The link itself is checked by src/lib/media/providers.ts. */
+export const mediaFormSchema = z.object({
+  sourceUrl: z.string().trim().min(1, "Paste the video's link").max(2000, "That link is too long"),
+  title: z.string().trim().min(3, "Enter a title").max(120),
+  description: z.string().trim().max(2000),
+  category: z.enum(MEDIA_CATEGORIES, "Choose a category"),
+  orientation: z.enum(["landscape", "portrait"]),
+  featured: flag,
+  onHomepage: flag,
+  published: flag,
+});
+export type MediaFormInput = z.input<typeof mediaFormSchema>;
 
 export const ANNOUNCEMENT_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export const ANNOUNCEMENT_IMAGE_MAX_BYTES = 3 * 1024 * 1024;

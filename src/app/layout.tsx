@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Plus_Jakarta_Sans } from "next/font/google";
+import { Manrope, Source_Serif_4 } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { PreviewBanner } from "@/components/shared/preview-banner";
 import "./globals.css";
 
-const body = Plus_Jakarta_Sans({
+const body = Manrope({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
-const display = Archivo({
+const display = Source_Serif_4({
   variable: "--font-display",
   subsets: ["latin"],
-  axes: ["wdth"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · Dominion City Addo Road",
   },
   description: "Member app for Dominion City Addo Road — service check-in, church updates and member care.",
-  applicationName: "Dominion City Addo Road",
+  applicationName: "Dominion City Church Attendance App",
   robots: { index: false, follow: false },
 };
 

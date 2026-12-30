@@ -12,11 +12,11 @@ export default function AdminError({ error, retry }: { error: unknown; retry: ()
   const digest = error instanceof Error && "digest" in error ? String(error.digest) : null;
 
   return (
-    <div role="alert" className="flex flex-col items-center rounded-xl border bg-card px-6 py-16 text-center shadow-xs">
+    <div role="alert" className="flex flex-col items-center surface px-6 py-16 text-center">
       <span className="mb-4 inline-flex size-12 items-center justify-center rounded-full bg-danger-soft text-destructive">
         <TriangleAlert className="size-5" aria-hidden />
       </span>
-      <h1 className="font-heading text-xl font-bold text-brand-navy">This page couldn&apos;t load its data</h1>
+      <h1 className="display-type text-[1.75rem] text-brand-navy">This page couldn&apos;t load its data</h1>
       <p className="mt-2 max-w-md text-sm text-muted-foreground">
         The database didn&apos;t answer as expected. Nothing has been changed. Try again, and if it keeps happening share the
         reference below with whoever looks after the app.

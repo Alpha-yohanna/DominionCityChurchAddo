@@ -34,7 +34,7 @@ export function Pagination({
   };
 
   return (
-    <nav aria-label="Pages" className="flex items-center justify-between gap-3 border-t px-4 py-3 text-sm">
+    <nav aria-label="Pages" className="flex items-center justify-between gap-3 border-t px-5 py-4 text-sm">
       <p className="tabular text-muted-foreground">
         Page {Math.min(page, pages)} of {pages}
       </p>

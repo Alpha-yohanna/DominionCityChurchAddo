@@ -7,6 +7,7 @@ import {
   CalendarCheck,
   CalendarRange,
   ChartColumn,
+  CirclePlay,
   HeartHandshake,
   Megaphone,
   Menu,
@@ -19,7 +20,7 @@ import { cn } from "cn";
 import { Logo } from "@/components/brand/logo";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-export type AdminNavKey = "overview" | "services" | "attendance" | "members" | "follow-up" | "announcements" | "roles";
+export type AdminNavKey = "overview" | "services" | "attendance" | "members" | "follow-up" | "announcements" | "media" | "roles";
 
 const ITEMS: Record<AdminNavKey, { href: string; label: string; icon: LucideIcon }> = {
   overview: { href: "/admin", label: "Overview", icon: ChartColumn },
@@ -28,6 +29,7 @@ const ITEMS: Record<AdminNavKey, { href: string; label: string; icon: LucideIcon
   members: { href: "/admin/members", label: "Members", icon: UsersRound },
   "follow-up": { href: "/admin/follow-up", label: "Follow-up", icon: HeartHandshake },
   announcements: { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
+  media: { href: "/admin/media", label: "Media Centre", icon: CirclePlay },
   roles: { href: "/admin/roles", label: "Roles & access", icon: ShieldCheck },
 };
 
@@ -38,7 +40,7 @@ function isActive(pathname: string, href: string) {
 function NavList({ keys, onNavigate }: { keys: AdminNavKey[]; onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Administration" className="flex flex-col gap-0.5">
+    <nav aria-label="Administration" className="flex flex-col gap-1">
       {keys.map((key) => {
         const { href, label, icon: Icon } = ITEMS[key];
         const active = isActive(pathname, href);
@@ -49,8 +51,8 @@ function NavList({ keys, onNavigate }: { keys: AdminNavKey[]; onNavigate?: () =>
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white",
-              active && "bg-white/10 text-white",
+              "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-white/75 transition-colors hover:bg-white/[0.07] hover:text-white focus-visible:outline-white",
+              active && "bg-white font-semibold text-brand hover:bg-white hover:text-brand",
             )}
           >
             <Icon className="size-4.5" aria-hidden />
@@ -61,7 +63,7 @@ function NavList({ keys, onNavigate }: { keys: AdminNavKey[]; onNavigate?: () =>
       <Link
         href="/home"
         onClick={onNavigate}
-        className="mt-4 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/70 hover:bg-white/[0.06] hover:text-white"
+        className="mt-4 flex min-h-11 items-center gap-3 rounded-lg border border-white/15 px-3 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/[0.07] hover:text-white focus-visible:outline-white"
       >
         <ArrowLeft className="size-4.5" aria-hidden />
         Member app
@@ -86,7 +88,7 @@ export function AdminMobileNav({ keys }: { keys: AdminNavKey[] }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className="inline-flex size-10 items-center justify-center rounded-lg text-brand-navy hover:bg-muted lg:hidden"
+        className="inline-flex size-11 items-center justify-center rounded-lg text-brand-navy hover:bg-muted lg:hidden"
         aria-label="Open navigation"
       >
         <Menu className="size-5" aria-hidden />

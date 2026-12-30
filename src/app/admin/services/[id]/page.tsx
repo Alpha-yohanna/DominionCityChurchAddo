@@ -51,7 +51,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/admin/se
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <Link href="/admin/services" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline">
         <ArrowLeft className="size-4" aria-hidden /> All services
       </Link>
@@ -74,10 +74,10 @@ export default async function ServiceDetailPage({ params }: PageProps<"/admin/se
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <section className="space-y-5 rounded-xl border bg-card p-5 shadow-xs">
+        <section className="space-y-5 surface p-5 sm:p-7">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-semibold text-brand-navy">Check-in</h2>
+              <h2 className="font-heading text-lg font-bold text-brand-navy">Check-in</h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 Window: {formatDateTime(service.checkinOpensAt)} – {formatDateTime(service.checkinClosesAt)}
               </p>
@@ -122,7 +122,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/admin/se
             )}
           </div>
 
-          <div className="rounded-lg bg-muted/60 p-4">
+          <div className="rounded-xl bg-brand-50 p-5">
             <p className="flex items-center gap-2 text-sm font-medium text-brand-navy">
               <CalendarCheck className="size-4 text-brand" aria-hidden /> Attendance
             </p>
@@ -142,10 +142,10 @@ export default async function ServiceDetailPage({ params }: PageProps<"/admin/se
           </div>
         </section>
 
-        <section className="rounded-xl border bg-card p-5 shadow-xs">
+        <section className="surface p-5 sm:p-7">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-semibold text-brand-navy">Service QR code</h2>
+              <h2 className="font-heading text-lg font-bold text-brand-navy">Service QR code</h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 Unique to this service. Contains no personal information and stops working when revoked or when check-in closes.
               </p>
@@ -161,7 +161,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/admin/se
                 </FormAlert>
               )}
               <div
-                className="mx-auto w-full max-w-60 rounded-xl border bg-white p-3 [&>svg]:h-auto [&>svg]:w-full"
+                className="mx-auto w-full max-w-64 rounded-2xl border bg-white p-4 [&>svg]:h-auto [&>svg]:w-full"
                 role="img"
                 aria-label={`QR code for ${service.title}`}
                 // SVG generated server-side by the qrcode library from our own URL.

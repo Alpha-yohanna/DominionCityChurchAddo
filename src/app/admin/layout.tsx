@@ -20,7 +20,7 @@ function navKeysFor(user: SessionUser | null): AdminNavKey[] {
   if (can(r, "attendance:view")) keys.push("attendance");
   if (can(r, "members:view")) keys.push("members");
   if (can(r, "followup:work")) keys.push("follow-up");
-  if (can(r, "announcements:manage")) keys.push("announcements");
+  if (can(r, "announcements:manage")) keys.push("announcements", "media");
   if (can(r, "roles:manage")) keys.push("roles");
   return keys;
 }
@@ -36,7 +36,7 @@ async function TopBarSession() {
     <div className="flex items-center gap-2">
       <AdminMobileNav keys={navKeysFor(user)} />
       <span className="hidden text-right sm:block">
-        <span className="block text-sm font-medium text-brand-navy">{user.firstName} {user.lastName}</span>
+        <span className="block text-sm font-semibold text-brand-navy">{user.firstName} {user.lastName}</span>
         {user.roles.length > 0 && (
           <span className="block text-xs text-muted-foreground">
             {user.roles.includes("super_admin") ? ROLE_LABELS.super_admin : user.roles.map((r) => ROLE_LABELS[r]).join(", ")}
@@ -51,11 +51,11 @@ async function TopBarSession() {
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-1">
-      <aside className="no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-brand-navy p-4 lg:flex">
-        <Link href="/admin" className="mb-8 px-2 pt-2">
+      <aside className="no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto bg-brand-navy p-4 lg:flex">
+        <Link href="/admin" className="mb-10 px-2 pt-3">
           <Logo tone="light" />
         </Link>
-        <p className="mb-2 px-3 text-xs font-semibold text-white/60">Administration</p>
+        <p className="mb-3 px-3 text-xs font-semibold text-white/60">Administration</p>
         <Suspense
           fallback={
             <div className="space-y-2 px-3">
@@ -84,7 +84,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             <TopBarSession />
           </Suspense>
         </header>
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-7 pb-16 sm:px-6 lg:px-10 lg:pt-10">{children}</main>
       </div>
     </div>
   );

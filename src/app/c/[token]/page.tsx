@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "Service check-in" };
 
 function InvalidQr({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-xl border bg-card p-6 shadow-xs">
+    <div className="surface p-6">
       <CheckInNotice
         icon={ShieldAlert}
         tone="danger"

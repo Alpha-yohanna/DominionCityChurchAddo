@@ -16,7 +16,7 @@ async function CurrentYear() {
 }
 
 function FooterHeading({ children }: { children: ReactNode }) {
-  return <h2 className="mb-4 text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">{children}</h2>;
+  return <h2 className="mb-4 text-sm font-semibold text-white">{children}</h2>;
 }
 
 /** Shared footer for the public landing page and the member area (not the admin area). */
@@ -34,13 +34,13 @@ export function ChurchFooter({
     <footer className={cn("no-print bg-brand-navy text-white", className)}>
       <div
         className={cn(
-          "mx-auto grid gap-10 py-10 md:grid-cols-[1.4fr_1fr_auto] md:gap-10 md:py-12 lg:gap-16",
+          "mx-auto grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_auto] md:gap-10 md:py-16 lg:gap-16",
           containerClassName,
         )}
       >
         <div>
-          <Logo tone="light" />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">{CHURCH_TAGLINE}</p>
+          <Logo tone="light" location="Addo Road, Lagos" />
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/75">{CHURCH_TAGLINE}</p>
         </div>
         <div>
           <FooterHeading>Church location</FooterHeading>

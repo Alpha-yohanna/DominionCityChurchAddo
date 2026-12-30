@@ -103,7 +103,7 @@ export function AnnouncementForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="space-y-5 rounded-xl border bg-card p-5 shadow-xs sm:p-6">
+      <div className="space-y-5 surface p-5 sm:p-6">
         {formError && <FormAlert>{formError}</FormAlert>}
         <FormField htmlFor="title" label="Title" error={errors.title?.message}>
           <Input {...fieldA11y("title", errors.title?.message)} {...form.register("title")} />
@@ -153,8 +153,8 @@ export function AnnouncementForm({
       </div>
 
       <div className="space-y-4">
-        <section className="rounded-xl border bg-card p-5 shadow-xs">
-          <h2 className="text-sm font-semibold text-brand-navy">Flyer image</h2>
+        <section className="surface p-5">
+          <h2 className="font-heading font-bold text-brand-navy">Flyer image</h2>
           <p className="mt-1 text-xs text-muted-foreground">Optional · JPG, PNG or WebP · up to 3 MB</p>
           {preview && !removeImage ? (
             <div className="relative mt-3 overflow-hidden rounded-lg border">
@@ -180,7 +180,7 @@ export function AnnouncementForm({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="mt-3 flex aspect-[4/5] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-sm text-muted-foreground hover:border-brand/40 hover:text-brand"
+              className="mt-3 flex aspect-[4/5] w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-input text-sm font-medium text-muted-foreground transition-colors hover:border-brand hover:bg-brand-50 hover:text-brand"
             >
               <ImagePlus className="size-6" aria-hidden />
               Choose an image

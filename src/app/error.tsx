@@ -10,11 +10,11 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
       <span className="mb-4 inline-flex size-12 items-center justify-center rounded-full bg-danger-soft text-destructive">
         <TriangleAlert className="size-5" aria-hidden />
       </span>
-      <h1 className="font-heading text-2xl font-bold text-brand-navy">Something went wrong</h1>
-      <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+      <h1 className="display-type text-[2rem] text-brand-navy">Something went wrong</h1>
+      <p className="mt-3 max-w-sm leading-relaxed text-muted-foreground">
         This may be a connection problem. Please try again — your information has not been lost.
       </p>
-      <Button onClick={reset} className="mt-6">
+      <Button onClick={reset} size="lg" className="mt-7">
         <RotateCcw data-icon="inline-start" aria-hidden />
         Try again
       </Button>
